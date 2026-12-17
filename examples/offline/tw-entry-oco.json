@@ -1,0 +1,78 @@
+{
+  "schema": "steamer-workshop-deck/v2",
+  "id": "entry-oco",
+  "version": 1,
+  "name": "觸價進場與成交後二擇一",
+  "scope": {
+    "market": "TW",
+    "session": "TW_REGULAR_BOARD_LOT"
+  },
+  "cards": [
+    {
+      "id": "pool",
+      "card": "watchlist",
+      "values": {
+        "count": "1"
+      }
+    },
+    {
+      "id": "signal",
+      "card": "priceGate",
+      "values": {
+        "price": "102",
+        "below": "0"
+      }
+    },
+    {
+      "id": "entry",
+      "card": "limitBuy",
+      "values": {
+        "limit": "104",
+        "lots": "1"
+      }
+    },
+    {
+      "id": "child",
+      "card": "ocoChild",
+      "values": {
+        "takeTicks": "2",
+        "lossTicks": "2"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "card": "pool",
+        "port": "pool"
+      },
+      "to": {
+        "card": "signal",
+        "port": "pool"
+      }
+    },
+    {
+      "from": {
+        "card": "signal",
+        "port": "signal"
+      },
+      "to": {
+        "card": "entry",
+        "port": "signal"
+      }
+    },
+    {
+      "from": {
+        "card": "entry",
+        "port": "order"
+      },
+      "to": {
+        "card": "child",
+        "port": "order"
+      }
+    }
+  ],
+  "presentation": {
+    "summary": "智慧單範例・成交後出場｜達 102 元以 104 元限價模擬買一張，依實際成交價上下各兩格擇一出場。"
+  }
+}

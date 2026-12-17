@@ -1,0 +1,22 @@
+name: Offline fixtures
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+      - name: Install locked dependencies
+        run: uv sync --python 3.13 --locked --dev
+      - name: Validate offline fixtures and CLI contracts
+        run: uv run --offline --locked pytest -q tests/test_offline_workflow.py tests/test_compiler_contract.py tests/test_target_capabilities.py

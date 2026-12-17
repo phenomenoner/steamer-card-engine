@@ -1,0 +1,205 @@
+{
+  "schema": "steamer-feature-cards/v1",
+  "origin": "synthetic",
+  "condition": {
+    "at": "2026-12-08T09:30:00+08:00",
+    "max_nodes": 16,
+    "max_depth": 4,
+    "max_age_seconds": 5,
+    "paper_resource_available": true,
+    "observations": {
+      "o0": {
+        "stream": "A.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o1": {
+        "stream": "A.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o2": {
+        "stream": "A.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o3": {
+        "stream": "A.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o4": {
+        "stream": "B.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o5": {
+        "stream": "B.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o6": {
+        "stream": "B.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      },
+      "o7": {
+        "stream": "B.board",
+        "observed_at": "2026-12-08T09:30:00+08:00",
+        "available_at": "2026-12-08T09:30:00+08:00",
+        "value": "1"
+      }
+    },
+    "expression": {
+      "op": "and",
+      "children": [
+        {
+          "op": "or",
+          "children": [
+            {
+              "op": "gte",
+              "observation": "o0",
+              "stream": "A.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o1",
+              "stream": "A.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o2",
+              "stream": "A.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o3",
+              "stream": "A.board",
+              "threshold": "1"
+            }
+          ]
+        },
+        {
+          "op": "and",
+          "children": [
+            {
+              "op": "gte",
+              "observation": "o4",
+              "stream": "B.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o5",
+              "stream": "B.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o6",
+              "stream": "B.board",
+              "threshold": "1"
+            },
+            {
+              "op": "gte",
+              "observation": "o7",
+              "stream": "B.board",
+              "threshold": "1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "odd_lot": {
+    "threshold": "100",
+    "fixture": {
+      "schema": "steamer-odd-lot/v1",
+      "origin": "synthetic",
+      "trade_dates": [
+        "2026-12-08"
+      ],
+      "stream": {
+        "venue": "TWSE",
+        "session": "TW_INTRADAY_ODD_LOT",
+        "symbol": "A"
+      },
+      "events": [
+        {
+          "id": "board",
+          "kind": "normal",
+          "at": "2026-12-08T09:30:00+08:00",
+          "symbol": "A",
+          "venue": "TWSE",
+          "session": "TW_REGULAR_BOARD_LOT",
+          "price": "100",
+          "shares": 10
+        },
+        {
+          "id": "odd",
+          "kind": "normal",
+          "at": "2026-12-08T09:30:00+08:00",
+          "venue": "TWSE",
+          "session": "TW_INTRADAY_ODD_LOT",
+          "symbol": "A",
+          "price": "100",
+          "shares": 10
+        },
+        {
+          "id": "preview",
+          "kind": "order",
+          "at": "2026-12-08T09:30:00+08:00",
+          "venue": "TWSE",
+          "session": "TW_INTRADAY_ODD_LOT",
+          "symbol": "A",
+          "price": "100",
+          "shares": 10,
+          "side": "buy"
+        }
+      ]
+    }
+  },
+  "moving_average": {
+    "at": "2026-12-08T09:30:00+08:00",
+    "period": 2,
+    "direction": "up",
+    "max_age_seconds": 120,
+    "interval_seconds": 60,
+    "bars": [
+      {
+        "end_at": "2026-12-08T09:27:00+08:00",
+        "available_at": "2026-12-08T09:27:00+08:00",
+        "closed": true,
+        "close": "10"
+      },
+      {
+        "end_at": "2026-12-08T09:28:00+08:00",
+        "available_at": "2026-12-08T09:28:00+08:00",
+        "closed": true,
+        "close": "9"
+      },
+      {
+        "end_at": "2026-12-08T09:29:00+08:00",
+        "available_at": "2026-12-08T09:29:00+08:00",
+        "closed": true,
+        "close": "11"
+      },
+      {
+        "end_at": "2026-12-08T09:31:00+08:00",
+        "available_at": "2026-12-08T09:31:00+08:00",
+        "closed": false,
+        "close": "99"
+      }
+    ]
+  }
+}

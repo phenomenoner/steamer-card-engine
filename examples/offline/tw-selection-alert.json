@@ -1,0 +1,290 @@
+{
+  "schema": "steamer-selection-alert/v1",
+  "selections": [
+    {
+      "version": "v1",
+      "as_of": "2026-12-08T09:00:00+08:00",
+      "expires_at": "2026-12-08T10:00:00+08:00",
+      "mode": "ranked",
+      "symbols": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "observations": [
+        {
+          "symbol": "A",
+          "fields": {
+            "volume": {
+              "value": "500",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "B",
+          "fields": {
+            "volume": {
+              "value": "500",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "C",
+          "fields": {
+            "volume": {
+              "value": "200",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "D",
+          "fields": {
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        }
+      ],
+      "min_volume": "100",
+      "min_price": "10",
+      "max_price": "200",
+      "industries": [
+        "tech"
+      ],
+      "top_n": 2
+    },
+    {
+      "version": "v2",
+      "as_of": "2026-12-08T09:00:00+08:00",
+      "expires_at": "2026-12-08T10:00:00+08:00",
+      "mode": "ranked",
+      "symbols": [
+        "B",
+        "C"
+      ],
+      "observations": [
+        {
+          "symbol": "A",
+          "fields": {
+            "volume": {
+              "value": "500",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "B",
+          "fields": {
+            "volume": {
+              "value": "500",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "C",
+          "fields": {
+            "volume": {
+              "value": "200",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        },
+        {
+          "symbol": "D",
+          "fields": {
+            "price": {
+              "value": "100",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            },
+            "industry": {
+              "value": "tech",
+              "observed_at": "2026-12-07T13:30:00+08:00",
+              "available_at": "2026-12-08T08:00:00+08:00",
+              "expires_at": "2026-12-08T13:00:00+08:00"
+            }
+          }
+        }
+      ],
+      "min_volume": "100",
+      "min_price": "10",
+      "max_price": "200",
+      "industries": [
+        "tech"
+      ],
+      "top_n": 2
+    }
+  ],
+  "positions": {
+    "A": 1000
+  },
+  "orders": [
+    {
+      "id": "existing-A",
+      "symbol": "A",
+      "state": "working"
+    }
+  ],
+  "cooldown_seconds": 60,
+  "max_quote_age_seconds": 5,
+  "price_threshold": "101",
+  "volume_threshold": "10",
+  "events": [
+    {
+      "id": "use-v1",
+      "kind": "pool_update",
+      "at": "2026-12-08T09:01:00+08:00",
+      "version": "v1"
+    },
+    {
+      "id": "breakout",
+      "kind": "quote",
+      "at": "2026-12-08T09:01:01+08:00",
+      "symbol": "A",
+      "observed_at": "2026-12-08T09:01:00+08:00",
+      "available_at": "2026-12-08T09:01:00+08:00",
+      "price": "102",
+      "volume": "12"
+    },
+    {
+      "id": "breakout-repeat",
+      "kind": "quote",
+      "at": "2026-12-08T09:01:02+08:00",
+      "symbol": "A",
+      "observed_at": "2026-12-08T09:01:02+08:00",
+      "available_at": "2026-12-08T09:01:02+08:00",
+      "price": "102",
+      "volume": "12"
+    },
+    {
+      "id": "risk",
+      "kind": "risk",
+      "at": "2026-12-08T09:01:03+08:00",
+      "symbol": "A",
+      "reason": "disconnect"
+    },
+    {
+      "id": "use-v2",
+      "kind": "pool_update",
+      "at": "2026-12-08T09:02:00+08:00",
+      "version": "v2"
+    },
+    {
+      "id": "removed-entry",
+      "kind": "entry",
+      "at": "2026-12-08T09:02:01+08:00",
+      "symbol": "A"
+    },
+    {
+      "id": "allowed-entry",
+      "kind": "entry",
+      "at": "2026-12-08T09:02:02+08:00",
+      "symbol": "B"
+    },
+    {
+      "id": "after-expiry",
+      "kind": "entry",
+      "at": "2026-12-08T10:00:00+08:00",
+      "symbol": "B"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.author-workspace,.suggestion-import { margin-top: 1rem; }
+.author-workspace pre,.suggestion-import pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
+.author-create { display: flex; align-items: end; gap: .5rem; flex-wrap: wrap; }
+.author-secret,.author-request { border: 1px solid #9aaac0; border-radius: .6rem; padding: 1rem; margin: 1rem 0; }
+.author-request dd { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.author-workspace li { margin: .5rem 0; overflow-wrap: anywhere; }
+.v3-heading-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+.v3-heading-actions button { max-width: 100%; }

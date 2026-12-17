@@ -1,0 +1,43 @@
+{
+  "schema": "steamer-verify-batch/v1",
+  "profile": {
+    "schema": "steamer-workshop-profile/v3",
+    "id": "exit-comparison",
+    "name": "比較滿額與分批出場",
+    "source": "superpy-sim",
+    "account_mode": "independent",
+    "sharing": true,
+    "instances": [
+      {
+        "id": "after-full",
+        "deck_id": "tw-c12",
+        "deck_version": 1,
+        "overrides": {
+          "entry": {
+            "lots": "4"
+          }
+        }
+      },
+      {
+        "id": "per-fill",
+        "deck_id": "tw-c13",
+        "deck_version": 1,
+        "overrides": {
+          "entry": {
+            "lots": "4"
+          }
+        }
+      },
+      {
+        "id": "timed-exit",
+        "deck_id": "tw-c21",
+        "deck_version": 1,
+        "overrides": {
+          "exit": {
+            "priority": "1"
+          }
+        }
+      }
+    ]
+  }
+}

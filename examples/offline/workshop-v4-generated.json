@@ -1,0 +1,92 @@
+{
+  "schema": "steamer-workshop-deck/v2",
+  "id": "rank-ma-reminder",
+  "name": "量能排名、均線上穿與獨立價量提醒",
+  "version": 1,
+  "scope": {
+    "market": "TW",
+    "session": "TW_REGULAR_BOARD_LOT"
+  },
+  "cards": [
+    {
+      "id": "rank",
+      "card": "volumePool",
+      "values": {
+        "count": "1",
+        "yVolume": "2500"
+      }
+    },
+    {
+      "id": "cross",
+      "card": "maCross",
+      "values": {
+        "period": "5",
+        "below": "0"
+      }
+    },
+    {
+      "id": "accumulate",
+      "card": "limitBuy",
+      "values": {
+        "limit": "103",
+        "lots": "2"
+      }
+    },
+    {
+      "id": "watch",
+      "card": "breakoutNotice",
+      "values": {
+        "price": "100.5",
+        "volume": "6",
+        "cooldown": "120"
+      }
+    },
+    {
+      "id": "log",
+      "card": "journal",
+      "values": {}
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "card": "rank",
+        "port": "pool"
+      },
+      "to": {
+        "card": "cross",
+        "port": "pool"
+      }
+    },
+    {
+      "from": {
+        "card": "cross",
+        "port": "signal"
+      },
+      "to": {
+        "card": "accumulate",
+        "port": "signal"
+      }
+    },
+    {
+      "from": {
+        "card": "rank",
+        "port": "pool"
+      },
+      "to": {
+        "card": "watch",
+        "port": "pool"
+      }
+    },
+    {
+      "from": {
+        "card": "watch",
+        "port": "receipt"
+      },
+      "to": {
+        "card": "log",
+        "port": "upstream"
+      }
+    }
+  ]
+}

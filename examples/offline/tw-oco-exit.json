@@ -1,0 +1,75 @@
+{
+  "schema": "steamer-offline-scenario/v1",
+  "id": "tw-oco-synthetic-repeat-and-partial",
+  "origin": "synthetic",
+  "fill_model": "tw-board-lot-touch-next-v1",
+  "trade_date": "2026-12-08",
+  "positions": {
+    "DEMO_A": 2000
+  },
+  "cash": "0",
+  "events": [
+    {
+      "id": "trial",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:00+08:00",
+      "symbol": "DEMO_A",
+      "price": "108",
+      "quantity_shares": 1000,
+      "match_kind": "trial"
+    },
+    {
+      "id": "q1",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:01+08:00",
+      "symbol": "DEMO_A",
+      "price": "100",
+      "quantity_shares": 1000,
+      "match_kind": "regular_trade"
+    },
+    {
+      "id": "q2",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:02+08:00",
+      "symbol": "DEMO_A",
+      "price": "105",
+      "quantity_shares": 1000,
+      "match_kind": "regular_trade"
+    },
+    {
+      "id": "q2",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:02+08:00",
+      "symbol": "DEMO_A",
+      "price": "105",
+      "quantity_shares": 1000,
+      "match_kind": "regular_trade"
+    },
+    {
+      "id": "q3",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:03+08:00",
+      "symbol": "DEMO_A",
+      "price": "104",
+      "quantity_shares": 1000,
+      "match_kind": "regular_trade"
+    },
+    {
+      "id": "q4",
+      "kind": "quote",
+      "at": "2026-12-08T09:00:04+08:00",
+      "symbol": "DEMO_A",
+      "price": "96",
+      "quantity_shares": 1000,
+      "match_kind": "regular_trade"
+    }
+  ],
+  "expected": {
+    "ignored_quote": 1,
+    "intent": 1,
+    "paper_order": 1,
+    "duplicate_event": 1,
+    "paper_fill": 1,
+    "risk_denied": 0
+  }
+}

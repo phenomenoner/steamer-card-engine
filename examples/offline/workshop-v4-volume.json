@@ -1,0 +1,20 @@
+{
+  "schema": "steamer-workshop-deck/v2",
+  "id": "author-volume",
+  "name": "價量條件紙上買入",
+  "version": 1,
+  "scope": {"market": "TW", "session": "TW_REGULAR_BOARD_LOT"},
+  "cards": [
+    {"id": "pool", "card": "liquidity", "values": {"count": "2", "min": "50"}},
+    {"id": "entry", "card": "volume", "values": {"price": "102", "quantity": "3", "lots": "1"}},
+    {"id": "record", "card": "journal", "values": {}}
+  ],
+  "connections": [
+    {"from": {"card": "pool", "port": "pool"}, "to": {"card": "entry", "port": "pool"}},
+    {"from": {"card": "entry", "port": "receipt"}, "to": {"card": "record", "port": "upstream"}}
+  ],
+  "presentation": {
+    "summary": "由股價至少 50 元的標的選最多兩檔。報價達 102 元且當筆成交至少 3 張時，紙上買入 1 張並記錄結果。",
+    "notes": {"entry": "成交量使用單筆成交張數。"}
+  }
+}

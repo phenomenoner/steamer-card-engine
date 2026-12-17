@@ -1,0 +1,19 @@
+{
+  "schema": "steamer-deck-composition/v1",
+  "fixture_time": "2026-12-08T09:30:00+08:00",
+  "cards": [
+    {"id": "select", "kind": "selection", "inputs": [], "outputs": [
+      {"name": "pool", "type": "PoolSnapshot", "scope": {"market": "TW", "session": "TW_REGULAR_BOARD_LOT", "frequency": "daily"}, "snapshot": {"id": "pool-1", "generated_at": "2026-12-08T09:00:00+08:00", "expires_at": "2026-12-08T13:30:00+08:00"}}
+    ]},
+    {"id": "alert", "kind": "alert", "inputs": [
+      {"name": "universe", "type": "PoolSnapshot", "scope": {"market": "TW", "session": "TW_REGULAR_BOARD_LOT", "frequency": "daily"}}
+    ], "outputs": []},
+    {"id": "trade", "kind": "trade", "inputs": [
+      {"name": "universe", "type": "PoolSnapshot", "scope": {"market": "TW", "session": "TW_REGULAR_BOARD_LOT", "frequency": "daily"}}
+    ], "outputs": []}
+  ],
+  "connections": [
+    {"from": {"card": "select", "port": "pool"}, "to": {"card": "alert", "port": "universe"}},
+    {"from": {"card": "select", "port": "pool"}, "to": {"card": "trade", "port": "universe"}}
+  ]
+}

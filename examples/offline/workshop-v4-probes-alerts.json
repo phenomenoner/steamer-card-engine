@@ -1,0 +1,201 @@
+{
+  "schema": "steamer-verify-batch/v1",
+  "profile": {
+    "schema": "steamer-workshop-profile/v3",
+    "id": "notice-checks",
+    "name": "只通知、冷卻、零股預覽與均線",
+    "source": "superpy-sim",
+    "account_mode": "independent",
+    "sharing": true,
+    "instances": [
+      {
+        "id": "odd",
+        "deck_id": "tw-c22",
+        "deck_version": 1
+      },
+      {
+        "id": "price",
+        "deck_id": "tw-c23",
+        "deck_version": 1
+      },
+      {
+        "id": "moving",
+        "deck_id": "tw-c24",
+        "deck_version": 1
+      },
+      {
+        "id": "fixed",
+        "deck_id": "tw-c25",
+        "deck_version": 1
+      },
+      {
+        "id": "ranked",
+        "deck_id": "tw-c26",
+        "deck_version": 1
+      },
+      {
+        "id": "industry",
+        "deck_id": "tw-c27",
+        "deck_version": 1
+      },
+      {
+        "id": "rolling",
+        "deck_id": "tw-c28",
+        "deck_version": 1
+      },
+      {
+        "id": "breakout",
+        "deck_id": "tw-c29",
+        "deck_version": 1
+      },
+      {
+        "id": "position",
+        "deck_id": "tw-c30",
+        "deck_version": 1
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "original",
+      "expect": {
+        "odd": {
+          "orders": 0,
+          "notification_nodes": ["preview", "record"]
+        },
+        "price": {
+          "orders": 0,
+          "alerts": {
+            "alert": 4
+          },
+          "notification_nodes": ["alert"]
+        },
+        "moving": {
+          "order_times": ["09:04"],
+          "branch": {
+            "signal": "收線上穿均線"
+          },
+          "buy_lots": 1
+        },
+        "fixed": {
+          "orders": 0,
+          "alerts": {
+            "alert": 3
+          },
+          "notification_nodes": ["alert"]
+        },
+        "ranked": {
+          "orders": 0,
+          "alerts": {
+            "alert": 3
+          },
+          "notification_nodes": ["alert"]
+        },
+        "industry": {
+          "orders": 0,
+          "alerts": {
+            "alert": 3
+          },
+          "notification_nodes": ["alert"]
+        },
+        "rolling": {
+          "orders": 0,
+          "alerts": {
+            "alert": 5
+          },
+          "notification_nodes": ["alert"]
+        },
+        "breakout": {
+          "orders": 0,
+          "alerts": {
+            "alert": 3
+          },
+          "notification_nodes": ["alert"]
+        },
+        "position": {
+          "orders": 0,
+          "alerts": {
+            "alert": 6
+          },
+          "notification_nodes": ["alert"]
+        }
+      }
+    },
+    {
+      "id": "flat-and-switched",
+      "steps": [
+        {
+          "at": "09:01",
+          "symbol": "DEMO-A",
+          "price": "100"
+        },
+        {
+          "at": "09:01",
+          "symbol": "DEMO-B",
+          "price": "69"
+        }
+      ],
+      "expect": {
+        "odd": {
+          "orders": 0,
+          "notification_nodes": ["preview", "record"]
+        },
+        "price": {
+          "orders": 0,
+          "alerts": {
+            "alert": 0
+          },
+          "notification_nodes": []
+        },
+        "moving": {
+          "orders": 0,
+          "triggered_at": {
+            "signal": null
+          }
+        },
+        "fixed": {
+          "orders": 0,
+          "alerts": {
+            "alert": 0
+          },
+          "notification_nodes": []
+        },
+        "ranked": {
+          "orders": 0,
+          "alerts": {
+            "alert": 0
+          },
+          "notification_nodes": []
+        },
+        "industry": {
+          "orders": 0,
+          "alerts": {
+            "alert": 0
+          },
+          "notification_nodes": []
+        },
+        "rolling": {
+          "orders": 0,
+          "alerts": {
+            "alert": 2
+          },
+          "notification_nodes": ["alert"]
+        },
+        "breakout": {
+          "orders": 0,
+          "alerts": {
+            "alert": 0
+          },
+          "notification_nodes": []
+        },
+        "position": {
+          "orders": 0,
+          "alerts": {
+            "alert": 4
+          },
+          "notification_nodes": ["alert"]
+        }
+      }
+    }
+  ]
+}

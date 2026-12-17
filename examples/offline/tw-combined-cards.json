@@ -1,0 +1,435 @@
+{
+  "schema_version": "1",
+  "origin": "synthetic",
+  "scenarios": [
+    {
+      "id": "entry-price",
+      "card": "TW-C05",
+      "config": {},
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        },
+        {
+          "type": "observe",
+          "time": 2,
+          "values": {
+            "volume": {
+              "value": "1000",
+              "observed_at": 2,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "entry-volume",
+      "card": "TW-C05",
+      "config": {},
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "volume": {
+              "value": "1000",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "and-fresh",
+      "card": "TW-C08",
+      "config": {
+        "max_age": 2
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "volume": {
+              "value": "1000",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        },
+        {
+          "type": "observe",
+          "time": 4,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 4,
+              "quality": "valid"
+            }
+          }
+        },
+        {
+          "type": "observe",
+          "time": 5,
+          "values": {
+            "volume": {
+              "value": "1000",
+              "observed_at": 5,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "waiting_for_data",
+        "waiting_for_data",
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "and-miss",
+      "card": "TW-C08",
+      "config": {},
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            },
+            "volume": {
+              "value": "999",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": []
+    },
+    {
+      "id": "or-volume",
+      "card": "TW-C09",
+      "config": {},
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "99",
+              "observed_at": 1,
+              "quality": "valid"
+            },
+            "volume": {
+              "value": "1000",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "or-miss",
+      "card": "TW-C09",
+      "config": {},
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "99",
+              "observed_at": 1,
+              "quality": "valid"
+            },
+            "volume": {
+              "value": "999",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": []
+    },
+    {
+      "id": "cross-ok",
+      "card": "TW-C10",
+      "config": {
+        "target_symbol": "B",
+        "target_session": "regular",
+        "target_capability": {
+          "type": "tw_equity",
+          "symbol": "B",
+          "session": "regular",
+          "enabled": true
+        },
+        "monitor_symbol": "A"
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          },
+          "symbol": "A"
+        }
+      ],
+      "expected_states": [
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "cross-no-contract",
+      "card": "TW-C10",
+      "config": {
+        "target_symbol": "B",
+        "target_session": "regular",
+        "monitor_symbol": "A"
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          },
+          "symbol": "A"
+        }
+      ],
+      "expected_states": [
+        "target_unavailable"
+      ]
+    },
+    {
+      "id": "mother-full",
+      "card": "TW-C12",
+      "config": {
+        "mother_target": 2
+      },
+      "events": [
+        {
+          "type": "fill",
+          "time": 1,
+          "id": "f1",
+          "qty": 1
+        },
+        {
+          "type": "observe",
+          "time": 2,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 2,
+              "quality": "valid"
+            }
+          }
+        },
+        {
+          "type": "fill",
+          "time": 3,
+          "id": "f2",
+          "qty": 1
+        },
+        {
+          "type": "observe",
+          "time": 4,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 4,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "mother_fill",
+        "mother_fill",
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "mother-expired",
+      "card": "TW-C12",
+      "config": {
+        "mother_target": 2
+      },
+      "events": [
+        {
+          "type": "fill",
+          "time": 1,
+          "id": "f1",
+          "qty": 1
+        },
+        {
+          "type": "expire",
+          "time": 2
+        }
+      ],
+      "expected_states": [
+        "mother_fill",
+        "expired"
+      ]
+    },
+    {
+      "id": "incremental",
+      "card": "TW-C13",
+      "config": {
+        "mother_target": 2
+      },
+      "events": [
+        {
+          "type": "fill",
+          "time": 1,
+          "id": "f1",
+          "qty": 1
+        },
+        {
+          "type": "fill",
+          "time": 2,
+          "id": "f1",
+          "qty": 1
+        },
+        {
+          "type": "observe",
+          "time": 3,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 3,
+              "quality": "valid"
+            }
+          }
+        },
+        {
+          "type": "fill",
+          "time": 4,
+          "id": "f2",
+          "qty": 1
+        },
+        {
+          "type": "observe",
+          "time": 5,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 5,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "mother_fill",
+        "duplicate_fill",
+        "simulated_intent",
+        "mother_fill",
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "incremental-wait",
+      "card": "TW-C13",
+      "config": {
+        "mother_target": 2
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": []
+    },
+    {
+      "id": "three-priority",
+      "card": "TW-C21",
+      "config": {
+        "priority": [
+          "time",
+          "take",
+          "stop"
+        ],
+        "at": 1
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "110",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": [
+        "simulated_intent"
+      ]
+    },
+    {
+      "id": "three-miss",
+      "card": "TW-C21",
+      "config": {
+        "at": 5
+      },
+      "events": [
+        {
+          "type": "observe",
+          "time": 1,
+          "values": {
+            "price": {
+              "value": "100",
+              "observed_at": 1,
+              "quality": "valid"
+            }
+          }
+        }
+      ],
+      "expected_states": []
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "cards": {
+    "liquidity": {
+      "title": "流動性選股",
+      "kind": "選股",
+      "fields": [
+        {
+          "key": "count",
+          "label": "最多檔數",
+          "value": "2",
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        {
+          "key": "min",
+          "label": "最低股價",
+          "value": "50",
+          "min": 1,
+          "max": 200,
+          "step": 1
+        }
+      ]
+    },
+    "watchlist": {
+      "title": "固定自選股",
+      "kind": "選股",
+      "fields": [
+        {
+          "key": "count",
+          "label": "自選清單使用檔數",
+          "value": "1",
+          "min": 1,
+          "max": 2,
+          "step": 1
+        }
+      ]
+    },
+    "touch": {
+      "title": "觸價進場",
+      "kind": "交易",
+      "fields": [
+        {
+          "key": "price",
+          "label": "觸發價",
+          "value": "102",
+          "min": 1,
+          "max": 200,
+          "step": 0.1
+        },
+        {
+          "key": "lots",
+          "label": "進場張數",
+          "value": "1",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        }
+      ]
+    },
+    "volume": {
+      "title": "價量同時達標",
+      "kind": "交易",
+      "fields": [
+        {
+          "key": "price",
+          "label": "觸發價",
+          "value": "102",
+          "min": 1,
+          "max": 200,
+          "step": 0.1
+        },
+        {
+          "key": "quantity",
+          "label": "單筆成交最低張數",
+          "value": "2",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "key": "lots",
+          "label": "進場張數",
+          "value": "1",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        }
+      ]
+    },
+    "inventory": {
+      "title": "帳戶庫存核對",
+      "kind": "部位",
+      "fields": []
+    },
+    "intraday": {
+      "title": "當日成交納管",
+      "kind": "部位",
+      "fields": []
+    },
+    "exit": {
+      "title": "淨停利／停損",
+      "kind": "出場",
+      "fields": [
+        {
+          "key": "profit",
+          "label": "停利（%）",
+          "value": "2",
+          "min": 0.1,
+          "max": 30,
+          "step": 0.1
+        },
+        {
+          "key": "stop",
+          "label": "停損（%）",
+          "value": "2",
+          "min": 0.1,
+          "max": 30,
+          "step": 0.1
+        }
+      ]
+    },
+    "timed": {
+      "title": "限時出場",
+      "kind": "出場",
+      "fields": [
+        {
+          "key": "minute",
+          "label": "13 點出場分鐘",
+          "value": "20",
+          "min": 20,
+          "max": 27,
+          "step": 1
+        }
+      ]
+    },
+    "shortPool": {
+      "title": "當沖資格選股",
+      "kind": "選股",
+      "fields": [
+        {
+          "key": "count",
+          "label": "最多檔數",
+          "value": "2",
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        {
+          "key": "min",
+          "label": "最低股價",
+          "value": "20",
+          "min": 1,
+          "max": 200,
+          "step": 1
+        },
+        {
+          "key": "max",
+          "label": "最高股價",
+          "value": "150",
+          "min": 1,
+          "max": 200,
+          "step": 1
+        }
+      ]
+    },
+    "imbalance": {
+      "title": "五檔假強確認",
+      "kind": "訊號",
+      "fields": [
+        {
+          "key": "coverage",
+          "label": "評分覆蓋率（%）",
+          "value": "90",
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "key": "imbalance",
+          "label": "賣方失衡門檻（%）",
+          "value": "20",
+          "min": 1,
+          "max": 99,
+          "step": 1
+        }
+      ]
+    },
+    "short": {
+      "title": "破支撐先賣",
+      "kind": "交易",
+      "fields": [
+        {
+          "key": "lots",
+          "label": "每次進場張數",
+          "value": "2",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        {
+          "key": "budget",
+          "label": "每日進場額度（元）",
+          "value": "300000",
+          "min": 1,
+          "max": 10000000,
+          "step": 1
+        }
+      ]
+    },
+    "ownership": {
+      "title": "策略成交歸屬",
+      "kind": "部位",
+      "fields": []
+    },
+    "cover": {
+      "title": "策略部位回補",
+      "kind": "出場",
+      "fields": [
+        {
+          "key": "profit",
+          "label": "停利（%）",
+          "value": "2",
+          "min": 0.1,
+          "max": 30,
+          "step": 0.1
+        },
+        {
+          "key": "stop",
+          "label": "停損（%）",
+          "value": "2",
+          "min": 0.1,
+          "max": 30,
+          "step": 0.1
+        }
+      ]
+    },
+    "journal": {
+      "title": "成果通知",
+      "kind": "紀錄",
+      "fields": []
+    }
+  },
+  "blueprints": [
+    {
+      "id": "conditions",
+      "title": "條件單＋簡單選股",
+      "description": "盤前建立股池，盤中依價格或價量條件提出紙上進場。",
+      "account": "選股演練帳本",
+      "slots": [
+        {
+          "label": "建立股池",
+          "input": "自選清單／前日資料",
+          "output": "候選股池",
+          "choices": [
+            "liquidity",
+            "watchlist"
+          ]
+        },
+        {
+          "label": "觸發進場",
+          "input": "候選股池＋逐筆成交",
+          "output": "紙上進場",
+          "choices": [
+            "touch",
+            "volume"
+          ]
+        },
+        {
+          "label": "成果通知",
+          "input": "前段成果",
+          "output": "通知事件",
+          "choices": [
+            "journal"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "title": "泡泡出場",
+      "description": "核對紙上帳戶部位，逐檔監看淨停利、停損或限時出場。",
+      "account": "泡泡演練帳本",
+      "slots": [
+        {
+          "label": "納管部位",
+          "input": "成交回報＋帳戶庫存",
+          "output": "已核對部位",
+          "choices": [
+            "inventory",
+            "intraday"
+          ]
+        },
+        {
+          "label": "監看出場",
+          "input": "已核對部位＋正式成交",
+          "output": "紙上出場",
+          "choices": [
+            "exit",
+            "timed"
+          ]
+        },
+        {
+          "label": "成果通知",
+          "input": "前段成果",
+          "output": "通知事件",
+          "choices": [
+            "journal"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "title": "台股五檔策略",
+      "description": "篩出候選，等假強與跌破支撐，再按自己的成交建立部位及回補。",
+      "account": "五檔演練帳本",
+      "slots": [
+        {
+          "label": "資格選股",
+          "input": "當日資格＋前日成交量",
+          "output": "候選股池",
+          "choices": [
+            "shortPool"
+          ]
+        },
+        {
+          "label": "確認假強",
+          "input": "候選股池＋原始五檔",
+          "output": "假強訊號與支撐",
+          "choices": [
+            "imbalance"
+          ]
+        },
+        {
+          "label": "先賣進場",
+          "input": "訊號＋逐筆與買一＋額度",
+          "output": "紙上進場成交",
+          "choices": [
+            "short"
+          ]
+        },
+        {
+          "label": "歸屬部位",
+          "input": "本策略的原委託與確認成交",
+          "output": "策略空方部位",
+          "choices": [
+            "ownership"
+          ]
+        },
+        {
+          "label": "策略回補",
+          "input": "策略空方部位＋行情",
+          "output": "紙上回補",
+          "choices": [
+            "cover"
+          ]
+        },
+        {
+          "label": "成果通知",
+          "input": "前段成果",
+          "output": "通知事件",
+          "choices": [
+            "journal"
+          ],
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "steamer-market-capability-comparison/v1",
+  "origin": "synthetic",
+  "requirements": {
+    "market": "TW", "venue": "TWSE", "stream": "TW_REGULAR_BOARD_LOT",
+    "scope": "synthetic_common_stock", "exchange_clock": "Asia/Taipei",
+    "calendar_source": "fixture_dates", "quantity_unit": "1000_shares_per_lot",
+    "account": "synthetic_account", "entitlement": "synthetic_quote_only",
+    "execution": "offline_paper_touch_next", "reference": "last_trade_price"
+  },
+  "profiles": [
+    {
+      "id": "tw_regular_example", "provenance": "Synthetic profile shaped by docs/designs/taiwan-market-replay.md; not a live capability.",
+      "dimensions": {
+        "market": "TW", "venue": "TWSE", "stream": "TW_REGULAR_BOARD_LOT",
+        "scope": "synthetic_common_stock", "exchange_clock": "Asia/Taipei",
+        "calendar_source": "fixture_dates", "quantity_unit": "1000_shares_per_lot",
+        "account": "synthetic_account", "entitlement": "synthetic_quote_only",
+        "execution": "offline_paper_touch_next", "reference": "last_trade_price"
+      }
+    },
+    {
+      "id": "tw_odd_example", "provenance": "Synthetic comparison shape; odd-lot gate does not implement the board-lot paper matcher.",
+      "dimensions": {
+        "market": "TW", "venue": "TWSE", "stream": "TW_INTRADAY_ODD_LOT",
+        "scope": "synthetic_common_stock", "exchange_clock": "Asia/Taipei",
+        "calendar_source": "fixture_dates", "quantity_unit": "shares_1_to_999",
+        "account": "synthetic_account", "entitlement": "synthetic_quote_only",
+        "execution": "offline_gate_only", "reference": "last_trade_price"
+      }
+    },
+    {
+      "id": "us_subbrokerage_example", "provenance": "Synthetic US sub-brokerage shape; venue, clock, feed, calendar and account details require verification.",
+      "dimensions": {
+        "market": "US", "venue": null, "stream": null,
+        "scope": "synthetic_us_equity", "exchange_clock": null,
+        "calendar_source": null, "quantity_unit": "shares",
+        "account": null, "entitlement": null, "execution": null, "reference": null
+      }
+    }
+  ]
+}

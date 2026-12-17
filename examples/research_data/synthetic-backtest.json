@@ -1,0 +1,125 @@
+{
+  "schema": "steamer-research-backtest-input/v1",
+  "market": "TW",
+  "session": "TW_REGULAR_BOARD_LOT",
+  "assumptions": {
+    "fee_bps": "10",
+    "slippage_bps": "5",
+    "shares_per_lot": 1000,
+    "fill_policy": "next_open_only"
+  },
+  "cases": [
+    {
+      "id": "filled",
+      "card_id": "example.tw.exit-oco",
+      "bars": [
+        {
+          "symbol": "SYN",
+          "start": "2026-01-02T01:00:00Z",
+          "end": "2026-01-02T02:00:00Z",
+          "available_at": "2026-01-02T02:00:00Z",
+          "open": "104",
+          "high": "106",
+          "low": "103",
+          "close": "105",
+          "available_lots": 10
+        },
+        {
+          "symbol": "SYN",
+          "start": "2026-01-03T01:00:00Z",
+          "end": "2026-01-03T02:00:00Z",
+          "available_at": "2026-01-03T02:00:00Z",
+          "open": "104",
+          "high": "105",
+          "low": "103",
+          "close": "104",
+          "available_lots": 5
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "card_id": "example.tw.exit-oco",
+      "bars": [
+        {
+          "symbol": "SYN",
+          "start": "2026-01-02T01:00:00Z",
+          "end": "2026-01-02T02:00:00Z",
+          "available_at": "2026-01-02T02:00:00Z",
+          "open": "104",
+          "high": "106",
+          "low": "103",
+          "close": "105",
+          "available_lots": 10
+        },
+        {
+          "symbol": "SYN",
+          "start": "2026-01-03T01:00:00Z",
+          "end": "2026-01-03T02:00:00Z",
+          "available_at": "2026-01-03T02:00:00Z",
+          "open": "104",
+          "high": "105",
+          "low": "103",
+          "close": "104",
+          "available_lots": 1
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "card_id": "example.tw.exit-oco",
+      "bars": [
+        {
+          "symbol": "SYN",
+          "start": "2026-01-02T01:00:00Z",
+          "end": "2026-01-02T02:00:00Z",
+          "available_at": "2026-01-02T02:00:00Z",
+          "open": "104",
+          "high": "106",
+          "low": "103",
+          "close": "105",
+          "available_lots": 10
+        },
+        {
+          "symbol": "SYN",
+          "start": "2026-01-03T01:00:00Z",
+          "end": "2026-01-03T02:00:00Z",
+          "available_at": "2026-01-03T02:00:00Z",
+          "open": "100",
+          "high": "102",
+          "low": "99",
+          "close": "101",
+          "available_lots": 5
+        }
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "card_id": "example.tw.exit-oco",
+      "bars": [
+        {
+          "symbol": "SYN",
+          "start": "2026-01-02T01:00:00Z",
+          "end": "2026-01-02T02:00:00Z",
+          "available_at": "2026-01-02T02:00:00Z",
+          "open": "104",
+          "high": "106",
+          "low": "103",
+          "close": "105",
+          "available_lots": 10
+        },
+        {
+          "symbol": "SYN",
+          "start": "2026-01-03T01:00:00Z",
+          "end": "2026-01-03T02:00:00Z",
+          "available_at": "2026-01-03T02:00:00Z",
+          "open": "100",
+          "high": "104",
+          "low": "99",
+          "close": "101",
+          "available_lots": 5
+        }
+      ]
+    }
+  ]
+}

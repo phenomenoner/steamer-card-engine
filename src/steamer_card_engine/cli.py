@@ -5,7 +5,9 @@ from datetime import UTC, datetime
 import json
 from pathlib import Path
 import re
+import sys
 
+from steamer_card_engine import offline_cli
 from steamer_card_engine.manifest import (
     ManifestValidationError,
     load_auth_profile,
@@ -38,8 +40,9 @@ from steamer_card_engine.strategy_catalog import (
 )
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+def build_parser(*, machine: bool = False) -> argparse.ArgumentParser:
+    parser_type = offline_cli.MachineParser if machine else argparse.ArgumentParser
+    parser = parser_type(
         prog="steamer-card-engine",
         description="Card-oriented runtime seed for Taiwan stock intraday strategy operations.",
     )
@@ -59,6 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     author = subparsers.add_parser("author", help="Authoring and validation commands")
     author_sub = author.add_subparsers(dest="author_command", required=True)
+    offline_cli.add_author_commands(author_sub)
 
     init_card = author_sub.add_parser("init-card", help="Scaffold a new card definition")
     init_card.add_argument("name")
@@ -121,6 +125,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     replay = subparsers.add_parser("replay", help="Replay and analysis commands")
     replay_sub = replay.add_subparsers(dest="replay_command", required=True)
+    offline_cli.add_replay_commands(replay_sub)
     replay_run = replay_sub.add_parser("run", help="Run a replay job")
     replay_run.add_argument("--deck", required=True)
     replay_run.add_argument("--date", required=True)
@@ -541,8 +546,16 @@ def _emit_live_sim_bundle(args: argparse.Namespace) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
+    arguments = sys.argv[1:] if argv is None else argv
+    phase = offline_cli.COMMAND_PHASES.get(tuple(arguments[:2]))
+    machine = phase is not None and "--json" in arguments
+    parser = build_parser(machine=machine)
+    try:
+        args = parser.parse_args(arguments)
+    except offline_cli.CommandInputError as error:
+        return offline_cli.input_error(phase, error, as_json=True)
+    if phase is not None:
+        return offline_cli.run(phase, args)
 
     try:
         if args.command == "auth" and args.auth_command == "validate-profile":

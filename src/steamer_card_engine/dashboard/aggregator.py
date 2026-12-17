@@ -38,6 +38,22 @@ def _count_jsonl(path: Path) -> int:
         return sum(1 for line in file if line.strip())
 
 
+def _historical_events(bundle_dir: Path, repo: Path) -> Path:
+    """Resolve the relative event-log links retained by Git's Windows checkout."""
+    path = bundle_dir / "event-log.jsonl"
+    if path.is_symlink():
+        target = path.resolve()
+    elif path.is_file() and path.stat().st_size < 512:
+        link = path.read_text(encoding="utf-8").strip()
+        if not link.startswith("../") or not link.endswith("/event-log.jsonl") or "\n" in link:
+            return path
+        target = (path.parent / link).resolve()
+    else:
+        return path
+    if not target.is_relative_to((repo / "runs").resolve()) or not target.is_file():
+        raise DashboardDataError("Historical event log target is missing or outside the run archive")
+    return target
+
 def _sample_jsonl(path: Path, sample_size: int = 12) -> list[dict[str, Any]]:
     total = _count_jsonl(path)
     if total == 0:
@@ -164,8 +180,9 @@ def _lane_payload(
     executions = _load_jsonl(bundle_dir / "execution-log.jsonl")
     features = _load_jsonl(bundle_dir / "feature-provenance.jsonl")
 
+    events_file = _historical_events(bundle_dir, repo)
     counts = {
-        "events": _count_jsonl(bundle_dir / "event-log.jsonl"),
+        "events": _count_jsonl(events_file),
         "intents": len(intents),
         "risk_decisions": len(risks),
         "execution_requests": len(executions),
@@ -269,7 +286,7 @@ def _lane_payload(
         )
     )
 
-    market_samples = _sample_jsonl(bundle_dir / "event-log.jsonl", sample_size=12)
+    market_samples = _sample_jsonl(events_file, sample_size=12)
 
     timeline: list[dict[str, Any]] = [
         {

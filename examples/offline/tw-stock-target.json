@@ -1,0 +1,16 @@
+{
+  "schema": "steamer-offline-target/v1",
+  "id": "tw-cash-stock-fixture",
+  "market": "TW",
+  "session": "TW_REGULAR_BOARD_LOT",
+  "timezone_offset_minutes": 480,
+  "open": "09:00:00",
+  "close": "13:25:00",
+  "trade_dates": ["2026-12-08"],
+  "lot_size": 1000,
+  "max_quote_age_ms": 2000,
+  "contracts": {
+    "DEMO_A": {"venue": "TWSE", "tick_rule": "common_stock"},
+    "DEMO_B": {"venue": "OTC", "tick_rule": "common_stock"}
+  }
+}

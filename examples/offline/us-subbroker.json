@@ -1,0 +1,138 @@
+{
+  "schema": "steamer-us-subbroker-replay/v1",
+  "origin": "synthetic",
+  "market": "US",
+  "quantity_unit": "shares",
+  "trade_currency": "USD",
+  "account": "paper-us",
+  "generation": 2,
+  "sessions": [
+    {
+      "date": "2026-07-07",
+      "zone": "EDT",
+      "utc_offset_hours": -4,
+      "open": "09:30",
+      "close": "16:00"
+    },
+    {
+      "date": "2026-12-08",
+      "zone": "EST",
+      "utc_offset_hours": -5,
+      "open": "09:30",
+      "close": "16:00"
+    }
+  ],
+  "settlement": {
+    "USD": {
+      "buying_power": "250",
+      "units_per_usd": "1"
+    },
+    "TWD": {
+      "buying_power": "7000",
+      "units_per_usd": "31"
+    }
+  },
+  "cases": [
+    {
+      "intent_id": "summer-partial",
+      "trade_date": "2026-07-07",
+      "at": "2026-07-07T13:30:00+00:00",
+      "symbol": "DEMO_US",
+      "shares": 4,
+      "limit_usd": "50",
+      "opening_shares": 1,
+      "settlement_currency": "TWD",
+      "market_data": "eligible",
+      "request_result": "timeout",
+      "order_report": {
+        "account": "paper-us",
+        "generation": 2,
+        "trade_date": "2026-07-07",
+        "symbol": "DEMO_US",
+        "settlement_currency": "TWD",
+        "intent_id": "summer-partial",
+        "order_id": "P001"
+      },
+      "executions": [
+        {
+          "account": "paper-us",
+          "generation": 2,
+          "trade_date": "2026-07-07",
+          "symbol": "DEMO_US",
+          "settlement_currency": "TWD",
+          "order_id": "P001",
+          "execution_id": "F1",
+          "shares": 2,
+          "price_usd": "49"
+        },
+        {
+          "account": "paper-us",
+          "generation": 2,
+          "trade_date": "2026-07-07",
+          "symbol": "DEMO_US",
+          "settlement_currency": "TWD",
+          "order_id": "P001",
+          "execution_id": "F1",
+          "shares": 2,
+          "price_usd": "49"
+        }
+      ]
+    },
+    {
+      "intent_id": "winter-timeout",
+      "trade_date": "2026-12-08",
+      "at": "2026-12-08T14:30:00+00:00",
+      "symbol": "DEMO_US",
+      "shares": 4,
+      "limit_usd": "50",
+      "opening_shares": 1,
+      "settlement_currency": "USD",
+      "market_data": "eligible",
+      "request_result": "timeout",
+      "order_report": null,
+      "executions": []
+    },
+    {
+      "intent_id": "winter-denied-feed",
+      "trade_date": "2026-12-08",
+      "at": "2026-12-08T14:30:00+00:00",
+      "symbol": "DEMO_US",
+      "shares": 4,
+      "limit_usd": "50",
+      "opening_shares": 1,
+      "settlement_currency": "USD",
+      "market_data": "denied",
+      "request_result": "timeout",
+      "order_report": null,
+      "executions": []
+    },
+    {
+      "intent_id": "winter-insufficient",
+      "trade_date": "2026-12-08",
+      "at": "2026-12-08T14:30:00+00:00",
+      "symbol": "DEMO_US",
+      "shares": 6,
+      "limit_usd": "50",
+      "opening_shares": 1,
+      "settlement_currency": "USD",
+      "market_data": "eligible",
+      "request_result": "timeout",
+      "order_report": null,
+      "executions": []
+    },
+    {
+      "intent_id": "winter-closed",
+      "trade_date": "2026-12-08",
+      "at": "2026-12-08T13:30:00+00:00",
+      "symbol": "DEMO_US",
+      "shares": 4,
+      "limit_usd": "50",
+      "opening_shares": 1,
+      "settlement_currency": "USD",
+      "market_data": "eligible",
+      "request_result": "timeout",
+      "order_report": null,
+      "executions": []
+    }
+  ]
+}

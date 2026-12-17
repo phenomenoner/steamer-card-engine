@@ -1,0 +1,112 @@
+{
+  "schema": "steamer-verify-batch/v1",
+  "profile": {
+    "schema": "steamer-workshop-profile/v3",
+    "id": "calendar-checks",
+    "name": "跨日停送與分批成交",
+    "source": "superpy-sim",
+    "account_mode": "independent",
+    "sharing": true,
+    "instances": [
+      {
+        "id": "on-trigger",
+        "deck_id": "tw-c14",
+        "deck_version": 1
+      },
+      {
+        "id": "on-fill",
+        "deck_id": "tw-c15",
+        "deck_version": 1
+      },
+      {
+        "id": "until-full",
+        "deck_id": "tw-c16",
+        "deck_version": 1
+      },
+      {
+        "id": "daily",
+        "deck_id": "tw-c17",
+        "deck_version": 1
+      },
+      {
+        "id": "by-time",
+        "deck_id": "tw-c18",
+        "deck_version": 1
+      },
+      {
+        "id": "by-lots",
+        "deck_id": "tw-c19",
+        "deck_version": 1
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "expiry-and-calendar",
+      "expect": {
+        "on-trigger": {
+          "order_times": ["09:04"],
+          "order_lots": [3],
+          "fills": []
+        },
+        "on-fill": {
+          "order_times": ["09:04", "2026-12-10 09:04"],
+          "order_lots": [3, 3],
+          "buy_lots": 2
+        },
+        "until-full": {
+          "order_times": ["09:04", "2026-12-10 09:04", "2026-12-14 09:04"],
+          "order_lots": [3, 3, 1],
+          "buy_lots": 5
+        },
+        "daily": {
+          "order_times": ["09:04", "2026-12-10 09:04", "2026-12-14 09:04"],
+          "order_lots": [2, 2, 1],
+          "buy_lots": 5
+        },
+        "by-time": {
+          "order_times": ["09:02", "09:04", "09:06"],
+          "order_lots": [2, 2, 1],
+          "buy_lots": 5
+        },
+        "by-lots": {
+          "order_times": ["09:02", "09:07"],
+          "order_lots": [3, 2],
+          "buy_lots": 5
+        }
+      }
+    },
+    {
+      "id": "first-day-one-lot",
+      "steps": [
+        {
+          "at": "09:04",
+          "price": "102",
+          "volume": 1
+        }
+      ],
+      "expect": {
+        "on-trigger": {
+          "orders": 1,
+          "buy_lots": 1
+        },
+        "on-fill": {
+          "orders": 1,
+          "buy_lots": 1
+        },
+        "until-full": {
+          "order_lots": [3, 3, 2],
+          "buy_lots": 5
+        },
+        "daily": {
+          "order_lots": [2, 2, 2],
+          "buy_lots": 5
+        },
+        "by-time": {
+          "order_lots": [2, 2, 1],
+          "buy_lots": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "steamer-account-queries/v1",
+  "account": "demo",
+  "origin": "synthetic",
+  "provenance": "Hand-authored synthetic example; amounts are illustrative TWD.",
+  "capabilities": ["daily_prices"],
+  "settlements": [
+    {"id": "s1", "settlement_date": "2026-12-10", "amount": "102800"},
+    {"id": "s2", "settlement_date": "2026-12-11"}
+  ],
+  "realized_pnl": [
+    {"id": "p1", "symbol": "DEMO_A", "proceeds": "103000", "cost": "100000", "fees": "100", "tax": "300"},
+    {"id": "p2", "symbol": "DEMO_B", "proceeds": "50000", "fees": "50", "tax": "150"}
+  ],
+  "datasets": {
+    "daily_prices": {
+      "provenance": "Hand-authored synthetic closing price, not a market data feed.",
+      "rows": [{"symbol": "DEMO_A", "date": "2026-12-08", "close": "103"}]
+    }
+  }
+}

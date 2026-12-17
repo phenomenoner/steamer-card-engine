@@ -4,9 +4,9 @@ This file is for coding agents and automation assistants working in this repo.
 
 ## 1) Mission and current boundary
 
-- Repo type: **docs-first seed runtime** for Taiwan stock intraday card/deck workflows.
-- Current reliable surface: manifest contracts (`auth/card/deck/global`) and CLI `validate/inspect` commands.
-- Replay/operator/runtime execution is still partial or placeholder.
+- This project combines strategy cards, deterministic replay and a local strategy workbench.
+- Start with `README.md` and `CONTRIBUTING.md`. Keep supported behavior separate from design proposals.
+- Report offline behavior, SDK compatibility and broker-confirmed outcomes separately. Do not publish local settings or credentials.
 
 Do not overclaim runtime completeness.
 
@@ -35,7 +35,7 @@ Before changing behavior, read the relevant docs contract:
 - card/deck semantics: `docs/CARD_SPEC.md`
 - sim/replay identity: `docs/SIM_ARTIFACT_SPEC.md`, `docs/SCENARIO_SPEC.md`
 - migration sequencing: `docs/MIGRATION_PLAN.md`
-- repo map + placeholder boundary: `docs/TOPOLOGY.md`
+- historical repo map: `docs/TOPOLOGY.md`
 - install/dev workflow: `docs/SETUP.md`
 
 If code and docs diverge, either:
@@ -65,7 +65,7 @@ When touching these, include a plain-language note of behavior change and risk i
 
 You may claim:
 
-- this repo is docs-first/spec-first
+- the repository contains source, verification fixtures and design documentation
 - manifest validate/inspect commands exist and are tested
 
 You may **not** claim (yet):
@@ -84,3 +84,7 @@ In your final note, include:
 - what remains placeholder
 
 Keep receipts factual, short, and verifiable.
+
+## Working on card content in an open Steamer studio
+
+When authoring card configurations or a deck for a running workspace, use its local author CLI and the data directory of that engine. Open one `work-begin --title "short user-facing task"` before drafting. Pass its returned ID as `--work-id` to `compile`, `dry-run`, and `propose`. During longer drafting, send `work-pulse --id ID` within five minutes. Publishing records completion automatically. For unpublished work use `work-close --id ID --outcome finished|cancelled|failed`. The title is visible to local operators. Only publish into the workspace the user authorized. An ended or interrupted job stays ended; read the activity and catalogue before deciding on another attempt. For source-only or unrelated maintenance no activity report is needed. See `docs/designs/workbench-v3-operations.md` for invocation examples.

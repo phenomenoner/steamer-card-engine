@@ -1,0 +1,26 @@
+{
+  "schema": "steamer-overseas-derivatives/v1", "origin": "synthetic", "account": "paper-demo",
+  "contracts": [
+    {"id": "SYN_CME:ALPHA:2027-03-19:future", "exchange": "SYN_CME", "product": "ALPHA", "expiry": "2027-03-19", "kind": "future", "currency": "USD", "tick": "0.25", "multiplier": "50", "terms_source": "Synthetic illustrative terms; not exchange specifications"},
+    {"id": "SYN_ICE:BETA:2027-04-16:option:put:100", "exchange": "SYN_ICE", "product": "BETA", "expiry": "2027-04-16", "kind": "option", "right": "put", "strike": "100", "currency": "EUR", "tick": "0.5", "multiplier": "10", "terms_source": "Synthetic illustrative terms; not exchange specifications"}
+  ],
+  "market_data_coverage": [
+    {"exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "fields": ["last"], "source": "synthetic fixture feed"},
+    {"exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "fields": ["last"], "source": "synthetic option feed"}
+  ],
+  "events": [
+    {"id": "q-covered", "kind": "quote", "account": "paper-demo", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "field": "last", "value": "101"},
+    {"id": "q-uncovered", "kind": "quote", "account": "paper-demo", "exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "field": "bid", "value": "5"},
+    {"id": "intent", "kind": "order_intent", "account": "paper-demo", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "intent_id": "local-1"},
+    {"id": "pending", "kind": "order_report", "account": "paper-demo", "broker": "paper-broker", "trade_date": "2026-12-09", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "order_id": null, "report_id": "pending-1"},
+    {"id": "order", "kind": "order_report", "account": "paper-demo", "broker": "paper-broker", "trade_date": "2026-12-09", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "order_id": "order-1", "report_id": "report-1"},
+    {"id": "fill-1", "kind": "exec_report", "account": "paper-demo", "broker": "paper-broker", "trade_date": "2026-12-09", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "order_id": "order-1", "execution_id": "exec-1", "side": "buy", "lots": 1, "price": "101"},
+    {"id": "fill-2", "kind": "exec_report", "account": "paper-demo", "broker": "paper-broker", "trade_date": "2026-12-09", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "order_id": "order-1", "execution_id": "exec-2", "side": "buy", "lots": 1, "price": "101"},
+    {"id": "duplicate", "kind": "exec_report", "account": "paper-demo", "broker": "paper-broker", "trade_date": "2026-12-09", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "order_id": "order-1", "execution_id": "exec-1", "side": "buy", "lots": 1, "price": "101"},
+    {"id": "position", "kind": "position_snapshot", "account": "paper-demo", "exchange": "SYN_CME", "contract": "SYN_CME:ALPHA:2027-03-19:future", "net_lots": 5},
+    {"id": "option-quote", "kind": "quote", "account": "paper-demo", "exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "field": "last", "value": "5"},
+    {"id": "option-order", "kind": "order_report", "account": "paper-demo", "exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "broker": "paper-broker", "trade_date": "2026-12-09", "order_id": "order-1", "report_id": "report-1"},
+    {"id": "option-fill", "kind": "exec_report", "account": "paper-demo", "exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "broker": "paper-broker", "trade_date": "2026-12-09", "order_id": "order-1", "execution_id": "exec-1", "side": "sell", "lots": 1, "price": "5"},
+    {"id": "option-position", "kind": "position_snapshot", "account": "paper-demo", "exchange": "SYN_ICE", "contract": "SYN_ICE:BETA:2027-04-16:option:put:100", "net_lots": -1}
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "steamer-verify-batch/v1",
+  "profile": {
+    "schema": "steamer-workshop-profile/v3",
+    "id": "basic-account",
+    "name": "泡泡出場與獨立條件單",
+    "source": "superpy-basic",
+    "account_mode": "independent",
+    "sharing": true,
+    "instances": [
+      {
+        "id": "holdings",
+        "deck_id": "bubble",
+        "deck_version": 1
+      },
+      {
+        "id": "entry",
+        "deck_id": "conditions",
+        "deck_version": 1
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "no-trigger",
+      "steps": [
+        {
+          "at": "09:03",
+          "price": "100"
+        }
+      ],
+      "expect": {
+        "holdings": {
+          "orders": 0,
+          "positions": {
+            "DEMO-A": 2,
+            "DEMO-B": 1
+          }
+        },
+        "entry": {
+          "orders": 0
+        }
+      }
+    },
+    {
+      "id": "sell-existing-buy-separately",
+      "steps": [
+        {
+          "at": "09:03",
+          "price": "103",
+          "volume": 1
+        },
+        {
+          "at": "09:04",
+          "price": "96",
+          "volume": 1
+        }
+      ],
+      "expect": {
+        "holdings": {
+          "order_lots": [2, 1],
+          "buy_lots": 0,
+          "sell_lots": 2,
+          "positions": {
+            "DEMO-A": 0,
+            "DEMO-B": 1
+          }
+        },
+        "entry": {
+          "order_times": ["09:03"],
+          "fills": [
+            {
+              "at": "09:04",
+              "side": "buy",
+              "symbol": "DEMO-A",
+              "lots": 1,
+              "price": "96"
+            }
+          ],
+          "positions": {
+            "DEMO-A": 1
+          }
+        }
+      }
+    }
+  ]
+}

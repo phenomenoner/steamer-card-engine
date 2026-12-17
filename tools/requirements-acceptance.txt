@@ -1,0 +1,4 @@
+# Optional SDK for the source acceptance center. Install into the project venv only.
+# Verified local wheel kgisuperpy-2.1.4-py3-none-any.whl SHA256
+# 8d5f55c3435960017dbd541ef5f6f578898345fc9565de6815ce63b89b18d628
+kgisuperpy==2.1.4

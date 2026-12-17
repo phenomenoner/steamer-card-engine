@@ -1,0 +1,7 @@
+:root { font: 16px/1.7 "Microsoft JhengHei UI", sans-serif; background: #f1f4fb; color: #162e52; }
+main { max-width: 36rem; margin: 8vh auto; padding: 2rem; border-radius: 1rem; background: white; }
+strong { color: #265ec0; font: bold 1.3rem "Segoe UI", sans-serif; }
+progress { width: 100%; accent-color: #265ec0; }
+h1 { font-size: 1.45rem; }
+section:not(:target) { display: none; }
+main:not(:has(:target)) #failed { display: block; }

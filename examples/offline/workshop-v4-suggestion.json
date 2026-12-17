@@ -1,0 +1,5 @@
+{
+  "schema": "steamer-workshop-suggestion/v1",
+  "instances": [{"id": "volume-paper", "deck_id": "author-volume", "deck_version": 1, "overrides": {}}],
+  "notes": "請核對資料來源和紙上帳戶，確認後再預檢。"
+}

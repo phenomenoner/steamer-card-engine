@@ -1,0 +1,31 @@
+{
+  "id": "tw-paper-operator-v1",
+  "origin": "synthetic",
+  "account": "PAPER-DEMO",
+  "symbol": "DEMO_A",
+  "position_shares": 2000,
+  "open_shares": 2000,
+  "cash_twd": 0,
+  "lot_size": 1000,
+  "fill_price_twd": 100,
+  "profiles": {
+    "paper": {
+      "authority": "paper",
+      "order_status": "working",
+      "order_id": "SIM-001",
+      "initial_blocks": {"flatten": "STOP_FIRST", "logout": "STOP_FIRST"}
+    },
+    "observe": {
+      "authority": "observe",
+      "order_status": "working",
+      "order_id": "SIM-001",
+      "initial_blocks": {"stop": "READ_ONLY", "reduce": "READ_ONLY", "cancel": "READ_ONLY", "flatten": "READ_ONLY", "logout": "READ_ONLY"}
+    },
+    "unresolved": {
+      "authority": "paper",
+      "order_status": "unknown",
+      "order_id": null,
+      "initial_blocks": {"reduce": "UNKNOWN_ORDER", "cancel": "UNKNOWN_ORDER", "flatten": "UNKNOWN_ORDER", "logout": "UNKNOWN_ORDER"}
+    }
+  }
+}

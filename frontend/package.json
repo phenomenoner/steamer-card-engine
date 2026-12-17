@@ -6,9 +6,13 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:workshop": "node scripts/workshop-smoke.mjs"
   },
   "dependencies": {
+    "@dagrejs/dagre": "3.1.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -16,6 +20,8 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.58.2",
+    "smol-toml": "^1.9.1",
     "typescript": "^5.7.3",
     "vite": "^6.2.0"
   }

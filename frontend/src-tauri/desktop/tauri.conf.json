@@ -1,0 +1,15 @@
+{
+  "productName": "Steamer Desktop",
+  "version": "0.4.0",
+  "identifier": "org.steamer.cardworkbench.desktop",
+  "build": { "frontendDist": "status" },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'",
+      "capabilities": []
+    }
+  },
+  "bundle": { "active": false, "icon": ["../icons/icon.ico", "../icons/icon.png"] }
+}

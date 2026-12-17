@@ -1,0 +1,13 @@
+{
+  "schema": "steamer-odd-lot/v1", "origin": "synthetic",
+  "trade_dates": ["2026-12-08"],
+  "stream": {"venue": "TWSE", "session": "TW_INTRADAY_ODD_LOT", "symbol": "DEMO_A"},
+  "events": [
+    {"id": "wrong-board", "at": "2026-12-08T09:01:00+08:00", "kind": "normal", "venue": "TWSE", "session": "TW_REGULAR_BOARD_LOT", "symbol": "DEMO_A", "price": "103", "shares": 1000},
+    {"id": "trial", "at": "2026-12-08T08:40:00+08:00", "kind": "trial", "venue": "TWSE", "session": "TW_INTRADAY_ODD_LOT", "symbol": "DEMO_A"},
+    {"id": "valid-order", "at": "2026-12-08T08:40:00+08:00", "kind": "order", "venue": "TWSE", "session": "TW_INTRADAY_ODD_LOT", "symbol": "DEMO_A", "side": "buy", "price": "103", "shares": 10},
+    {"id": "normal", "at": "2026-12-08T09:01:00+08:00", "kind": "normal", "venue": "TWSE", "session": "TW_INTRADAY_ODD_LOT", "symbol": "DEMO_A", "price": "103", "shares": 10},
+    {"id": "bad-price", "at": "2026-12-08T09:01:00+08:00", "kind": "order", "venue": "TWSE", "session": "TW_INTRADAY_ODD_LOT", "symbol": "DEMO_A", "side": "sell", "price": "103.1", "shares": 10},
+    {"id": "wrong-after", "at": "2026-12-08T13:50:00+08:00", "kind": "order", "venue": "TWSE", "session": "TW_AFTER_HOURS_ODD_LOT", "symbol": "DEMO_A", "side": "sell", "price": "103", "shares": 10}
+  ]
+}

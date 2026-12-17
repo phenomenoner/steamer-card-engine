@@ -1,0 +1,26 @@
+.po-main { max-width: 1080px; }
+.po-grid { display: grid; grid-template-columns: minmax(270px, .85fr) minmax(300px, 1.4fr); gap: 18px; align-items: start; }
+.po-main h2 { font-size: 20px; margin-bottom: 16px; }
+.po-main h3 { font-size: 16px; margin: 0 0 8px; }
+.po-main select, .po-actions button { border: 1px solid var(--mc-border); border-radius: 6px; background: var(--mc-bg); color: var(--mc-text); min-height: 44px; font: inherit; }
+.po-main select { padding: 4px 12px; width: 100%; margin: 6px 0 10px; }
+.po-main select:focus-visible { outline: 3px solid var(--mc-accent); }
+.po-state { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--mc-border); }
+.po-state dt { color: var(--mc-muted); }.po-state dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.po-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.po-actions button { padding: 7px 13px; cursor: pointer; }
+.po-actions button[aria-pressed=true], .po-actions button:enabled:hover { border-color: var(--mc-accent); }
+.po-actions .po-confirm { background: var(--mc-accent); color: #071225; font-weight: 700; }
+.po-actions button:disabled { opacity: .55; cursor: default; }
+.po-preview, .po-log { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--mc-border); }
+.po-preview p, .po-log p, .po-log ol { line-height: 1.6; }.po-log ol { margin: 0; padding-left: 1.5em; }
+@media(max-width: 740px) { .po-grid { grid-template-columns: minmax(0,1fr); } }
+.po-main { max-width:none; }
+.po-grid { grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr); gap:14px; }
+.po-main h2 { font-size:19px; margin-bottom:10px; }
+.po-main select,.po-actions button { background:#f5f7fa; min-height:38px; }
+.po-state { gap:7px 16px; padding-top:10px; }
+.po-actions button[aria-pressed=true] { background:#e5eaf2; border-color:#2959af; }
+.po-actions .po-confirm { background:#2959af; color:white; }
+.po-preview,.po-log { margin-top:12px; padding-top:10px; }
+@media(max-width:740px) { .po-grid { grid-template-columns:minmax(0,1fr); } }

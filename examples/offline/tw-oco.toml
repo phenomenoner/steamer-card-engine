@@ -1,0 +1,66 @@
+schema_version = "1"
+id = "example.tw.exit-oco"
+version = "0.1.0"
+kind = "trade"
+market = "TW"
+session = "TW_REGULAR_BOARD_LOT"
+
+[symbols.position_symbol]
+type = "tw_equity"
+
+[parameters.take_profit]
+type = "decimal"
+unit = "TWD_per_share"
+default = "105.00"
+
+[parameters.stop_loss]
+type = "decimal"
+unit = "TWD_per_share"
+default = "97.00"
+
+[parameters.exit_price]
+type = "decimal"
+unit = "TWD_per_share"
+default = "103.00"
+
+[parameters.lots]
+type = "integer"
+unit = "lot"
+min = 1
+default = 2
+
+[constraints]
+less_than = ["parameters.stop_loss", "parameters.take_profit"]
+
+[inputs.last_trade]
+symbol = "symbols.position_symbol"
+field = "last_trade_price"
+unit = "TWD_per_share"
+value_max_age_ms = 2000
+match_kind = "regular_trade"
+
+[rules.take_profit]
+operator = "gte"
+left = "inputs.last_trade"
+right = "parameters.take_profit"
+emit = "intents.exit"
+
+[rules.stop_loss]
+operator = "lte"
+left = "inputs.last_trade"
+right = "parameters.stop_loss"
+emit = "intents.exit"
+
+[intents.exit]
+symbol = "symbols.position_symbol"
+side = "sell"
+quantity = "parameters.lots"
+price_type = "limit"
+limit_price = "parameters.exit_price"
+time_in_force = "ROD"
+
+[lifecycle]
+exclusive = ["rules.take_profit", "rules.stop_loss"]
+initial_match = "eligible"
+repeat_policy = "stop_on_trigger"
+on_confirmed_rejection = "pause_and_explain"

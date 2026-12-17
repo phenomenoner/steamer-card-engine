@@ -1,0 +1,49 @@
+.broker-route .verify-trigger {margin-left:auto;color:#1257a6;text-decoration:underline;text-underline-offset:3px}
+.branch-check {color:#182d48;font-variant-numeric:tabular-nums;line-height:1.55}
+.branch-check h3 {margin:0;font-size:18px}
+.branch-facts {border-left:3px solid #b6cee8;padding:4px 10px;margin:10px 0;line-height:1.7;overflow-wrap:anywhere;font-size:14px;color:#38526d}
+.branch-facts strong {color:#173558}
+.branch-check p {margin:6px 0 12px;color:#435b76;font-size:14px}
+.branch-count {background:#fff4db;color:#8b4e06;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-radius:9px;padding:12px;margin:14px 0}
+.branch-count.passed {color:#08644e;background:#e5f6ef}
+.branch-count.failed,.branch-check .mismatch {color:#ac3026;background:#fff1ed}
+.branch-check details {border-bottom:1px solid #d9e2ec}
+.branch-check summary {display:grid;grid-template-columns:15px minmax(105px,1fr) auto auto;align-items:center;gap:10px;cursor:pointer;padding:13px 3px;font-size:15px}
+.branch-check summary::before {content:"▸";color:#325b88}
+.branch-check details[open] summary::before {content:"▾"}
+.branch-check summary span {font-size:13px;color:#48617c}
+.branch-check summary b {font-size:13px;color:#03684b}
+.branch-body {padding:6px 12px 10px 24px;background:#f5f8fc;overflow-wrap:anywhere}
+.branch-body p {margin:4px 0}
+.branch-check .open-lots {color:#8b4e06}
+.branch-body .open-lots {display:block;margin-top:6px}
+@media(max-width:540px){
+  .branch-check summary {grid-template-columns:12px 1fr auto;gap:1px 8px}
+  .branch-check summary span {grid-column:2/4;grid-row:2}
+  .branch-check summary b {grid-column:3;grid-row:1}
+  .branch-body {padding-left:10px}
+}
+
+.branch-check .branch-compare {width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:10px 0}
+.branch-compare th,.branch-compare td {padding:6px 3px;text-align:center;border-bottom:1px solid #d4dfed}
+.batch-proof {overflow-wrap:anywhere;min-width:0}
+.batch-proof-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f3f7fb;border-radius:8px;gap:5px;padding:12px}
+.batch-proof-stats>div {display:grid;gap:3px;text-align:center;color:#405674;font-size:13px}
+.batch-proof-stats>div+div {border-left:1px solid #d5dfeb}
+.batch-proof-stats strong {color:#112948;font-size:18px}
+.batch-proof .proof-picker {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:600;margin:14px 0 9px}
+.batch-proof .proof-picker select {width:100%;min-width:0;font:inherit;font-size:14px;border:1px solid #b6c5da;padding:9px;border-radius:8px;color:#153152;background:#fff}
+.proof-member {min-width:0}
+.batch-proof .probe-actions {display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.batch-proof .probe-actions button {font-size:13px;padding:7px 9px}
+.batch-proof .probe-actions input[hidden] {display:none}
+.batch-proof .probe-hint {font-size:13px;color:#4e6481;margin:5px 0 14px}
+.probe-results h4 {margin:18px 0 7px;font-size:15px}
+.probe-results td {white-space:pre-line}
+.probe-results .probe-failure {color:#98261d;background:#fff0eb}
+.proof-member>strong {font-size:13px}
+@media(max-width:540px){
+  .batch-proof-stats {padding:10px 2px}
+  .batch-proof-stats strong {font-size:15px}
+  .branch-check .branch-compare {font-size:12px}
+}

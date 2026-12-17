@@ -1,0 +1,331 @@
+{
+  "schema": "steamer-paper-operations/v1",
+  "origin": "synthetic",
+  "context": {
+    "account": "paper-a",
+    "operator": "demo-operator",
+    "market": "TW",
+    "venue": "TWSE",
+    "session": "TW_REGULAR_BOARD_LOT",
+    "mode": "paper",
+    "plan": "paper-plan-v1",
+    "date": "2026-12-08",
+    "max_notional": "250000"
+  },
+  "ttl_ms": 1500,
+  "preview_at": "2026-12-08T09:00:00+08:00",
+  "confirm_at": "2026-12-08T09:00:01+08:00",
+  "request": {
+    "id": "original-intent",
+    "operator": "demo-operator",
+    "symbol": "DEMO_A",
+    "side": "sell",
+    "shares": 2000,
+    "limit": "103"
+  },
+  "cases": [
+    {
+      "id": "send-linked",
+      "action": "send",
+      "client_key": "K1",
+      "original_id": null,
+      "owners": [],
+      "other_pending": [],
+      "transport": "interrupted",
+      "returned_id": null,
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "send",
+              "client_key": "K1",
+              "order_id": "P001",
+              "status": "accepted"
+            },
+            {
+              "action": "send",
+              "client_key": "K1",
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            },
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "send-return-bound",
+      "action": "send",
+      "client_key": null,
+      "original_id": null,
+      "owners": [],
+      "other_pending": [],
+      "transport": "returned",
+      "returned_id": "P001",
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "send",
+              "client_key": null,
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": []
+        }
+      ]
+    },
+    {
+      "id": "send-unknown",
+      "action": "send",
+      "client_key": null,
+      "original_id": null,
+      "owners": [],
+      "other_pending": [],
+      "transport": "interrupted",
+      "returned_id": null,
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "send",
+              "client_key": null,
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amend-price",
+      "action": "replace",
+      "client_key": "K4",
+      "original_id": "P001",
+      "owners": [
+        {
+          "intent_id": "original-intent",
+          "order_id": "P001"
+        }
+      ],
+      "other_pending": [],
+      "transport": "interrupted",
+      "returned_id": null,
+      "new_limit": "104",
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "replace",
+              "client_key": "K4",
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-original",
+      "action": "cancel",
+      "client_key": null,
+      "original_id": "P001",
+      "owners": [
+        {
+          "intent_id": "original-intent",
+          "order_id": "P001"
+        }
+      ],
+      "other_pending": [],
+      "transport": "interrupted",
+      "returned_id": null,
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "cancel",
+              "client_key": null,
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            },
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-ambiguous",
+      "action": "cancel",
+      "client_key": null,
+      "original_id": "P001",
+      "owners": [
+        {
+          "intent_id": "original-intent",
+          "order_id": "P001"
+        }
+      ],
+      "other_pending": [
+        {
+          "action": "cancel",
+          "client_key": "other-operation",
+          "order_id": "P001"
+        }
+      ],
+      "transport": "interrupted",
+      "returned_id": null,
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "cancel",
+              "client_key": null,
+              "order_id": "P001",
+              "status": "accepted"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-conflict",
+      "action": "cancel",
+      "client_key": "K7",
+      "original_id": "P001",
+      "owners": [
+        {
+          "intent_id": "original-intent",
+          "order_id": "P001"
+        }
+      ],
+      "other_pending": [],
+      "transport": "interrupted",
+      "returned_id": null,
+      "batches": [
+        {
+          "scope": {
+            "account": "paper-a",
+            "generation": 1,
+            "trade_date": "2026-12-08",
+            "market": "TW",
+            "session": "TW_REGULAR_BOARD_LOT"
+          },
+          "acknowledgments": [
+            {
+              "action": "cancel",
+              "client_key": "K7",
+              "order_id": "P001",
+              "status": "accepted"
+            },
+            {
+              "action": "cancel",
+              "client_key": "K7",
+              "order_id": "P001",
+              "status": "rejected"
+            }
+          ],
+          "executions": [
+            {
+              "order_id": "P001",
+              "execution_id": "F001",
+              "quantity_shares": 1000,
+              "price": "103"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

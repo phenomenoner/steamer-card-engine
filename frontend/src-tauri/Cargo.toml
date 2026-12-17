@@ -1,0 +1,26 @@
+[package]
+name = "steamer-workbench"
+version = "0.3.3"
+edition = "2021"
+publish = false
+default-run = "steamer-workbench"
+
+[[bin]]
+name = "steamer-desktop"
+path = "src/desktop.rs"
+required-features = ["desktop"]
+
+[build-dependencies]
+tauri-build = "2.7.5"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = "2.12.6"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+portable-python = []
+portable-v4 = ["portable-python"]
+desktop = []

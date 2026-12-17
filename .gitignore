@@ -13,3 +13,15 @@ node_modules/
 runs/
 comparisons/
 .state/
+
+# Local settings, credentials and development records
+.env.*
+*.pfx
+*.pem
+*.p12
+*.key
+*.jks
+WAL*.md
+PM_DASHBOARD*
+PM_SCHEDULE*
+HANDOFF*.md

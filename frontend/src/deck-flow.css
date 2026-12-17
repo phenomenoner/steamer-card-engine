@@ -1,0 +1,29 @@
+.studio-dialog:has(.deck-flow) {width:min(760px,calc(100vw - 28px));}
+.deck-flow {color:#1b3052;line-height:1.55;}
+.deck-flow figure {margin:0 0 20px;}
+.deck-flow h3, .deck-flow h4 {margin:0;font-weight:700;}
+.deck-flow h3 {font-size:16px;}
+.deck-flow figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.deck-flow figcaption span {font-size:12px;color:#516781;}
+.flow-canvas {max-height:min(40dvh,340px);overflow:auto;border:1px solid #c9d8e8;border-radius:12px;padding:10px 0;background-color:#f1f6fb;background-image:radial-gradient(#cedae8 .8px,transparent .8px);background-size:12px 12px;}
+.flow-canvas > svg {display:block;max-width:none;margin:auto;font-family:inherit;}
+.flow-wire polyline {fill:none;stroke:#567393;stroke-width:1.8;stroke-linejoin:round;}
+.flow-wire rect {fill:#f4f8fd;stroke:#c4d4e6;}
+.flow-wire text {fill:#324e70;font-size:12px;text-anchor:middle;}
+.flow-node-box {fill:white;stroke:#8eaacb;stroke-width:1.2;}
+.flow-node circle {fill:#dfeafb;}
+.flow-node-index {fill:#233f69;font-size:10px;font-weight:700;text-anchor:middle;}
+.flow-node-role {fill:#455f7a;font-size:12px;}
+.flow-node-title {fill:#142f54;font-size:16px;font-weight:700;}
+.flow-node[data-effect="paper_order"] .flow-node-box {fill:#fff9e9;stroke:#cfad68;}
+.flow-node[data-effect="paper_order"] circle {fill:#ffe7a9;}
+.flow-effects {list-style:none;padding:0;margin:2px 0 10px;}
+.flow-effects li {display:flex;gap:12px;padding:10px 0;align-items:flex-start;}
+.flow-effects li + li {border-top:1px solid #e3eaf2;}
+.flow-index {width:22px;height:22px;display:grid;place-items:center;flex:none;margin-top:2px;border-radius:50%;background:#e6edf7;color:#294971;font-size:12px;font-weight:700;}
+.flow-effects h4 {font-size:15px;}
+.flow-effects p, .flow-author-summary {font-size:14px;margin:2px 0;color:#435873;overflow-wrap:anywhere;}
+.flow-note b, .flow-author-summary b {margin-right:8px;color:#284c77;}
+.flow-author-summary {margin:0 0 16px;}
+.deck-flow .flow-technical {border-top:1px solid #dce5ef;padding-top:10px;font-size:13px;}
+@media(max-width:550px){.flow-canvas {max-height:38dvh;} .studio-dialog:has(.deck-flow) .studio-dialog-body{padding:14px;}}

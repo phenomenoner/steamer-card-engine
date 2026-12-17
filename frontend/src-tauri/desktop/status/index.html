@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="status.css">
+  <title>Steamer · 策略工作台</title>
+</head>
+<body><main>
+  <strong>Steamer</strong>
+  <section id="starting" role="status">
+    <h1>正在啟動本機工作台</h1>
+    <p>正在載入策略目錄與驗收紀錄，完成後會自動開啟。首次啟動可能需要一分鐘，請勿重複開啟。</p>
+    <progress aria-label="等待本機服務就緒"></progress>
+    <p>啟動工作台不會登入券商或送出委託。</p>
+  </section>
+  <section id="busy">
+    <h1>本機連接埠已在使用中</h1>
+    <p>若已開啟工作台，請切回原視窗，從左側切換「組合目錄」或「驗收中心」。若先前用瀏覽器版，請先在該服務的視窗按 Ctrl+C，再重新開啟。</p>
+    <p>未連線至占用連接埠的程式，也未將它關閉。</p>
+  </section>
+  <section id="missing">
+    <h1>工作台檔案尚未備妥</h1>
+    <p>請確認專案的 .venv 與 frontend/dist 已建置，並從專案根目錄的 Start-Steamer.cmd 開啟。</p>
+  </section>
+  <section id="failed">
+    <h1>本機服務未能啟動</h1>
+    <p>請先確認沒有其他工作台占用驗收資料夾。可在專案目錄開啟 Start-Acceptance.cmd 查看啟動訊息。</p>
+  </section>
+</main></body></html>

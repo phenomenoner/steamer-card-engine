@@ -1,0 +1,325 @@
+{
+  "schema_version": "1",
+  "origin": "synthetic",
+  "scenarios": [
+    {
+      "id": "price-hit",
+      "card": "TW-C01",
+      "config": {
+        "threshold": "105",
+        "direction": "gte"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "104"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "price": "105"
+        },
+        {
+          "time": 3,
+          "observed_at": 3,
+          "day": "D1",
+          "quality": "valid",
+          "price": "99"
+        }
+      ],
+      "expected_states": [
+        "signal"
+      ]
+    },
+    {
+      "id": "price-stale",
+      "card": "TW-C01",
+      "config": {
+        "threshold": "105",
+        "max_age": 2
+      },
+      "events": [
+        {
+          "time": 5,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "106"
+        }
+      ],
+      "expected_states": [
+        "data_unavailable"
+      ]
+    },
+    {
+      "id": "volume-hit",
+      "card": "TW-C02",
+      "config": {
+        "threshold": "1000"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "cumulative_volume": "999"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "cumulative_volume": "1000"
+        }
+      ],
+      "expected_states": [
+        "signal"
+      ]
+    },
+    {
+      "id": "volume-new-day",
+      "card": "TW-C02",
+      "config": {
+        "threshold": "1000"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "cumulative_volume": "900"
+        },
+        {
+          "time": 86401,
+          "observed_at": 86401,
+          "day": "D2",
+          "quality": "valid",
+          "cumulative_volume": "200"
+        }
+      ],
+      "expected_states": []
+    },
+    {
+      "id": "percent-hit",
+      "card": "TW-C03",
+      "config": {
+        "threshold": "5"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "105",
+          "reference_price": "100",
+          "reference_status": "valid"
+        }
+      ],
+      "expected_states": [
+        "signal"
+      ]
+    },
+    {
+      "id": "percent-adjustment",
+      "card": "TW-C03",
+      "config": {
+        "threshold": "5"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "105",
+          "reference_price": "100",
+          "reference_status": "adjustment_pending"
+        }
+      ],
+      "expected_states": [
+        "reference_unavailable"
+      ]
+    },
+    {
+      "id": "trail-fixed-hit",
+      "card": "TW-C06",
+      "config": {
+        "activation": "100",
+        "threshold": "5"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "100"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "price": "110"
+        },
+        {
+          "time": 3,
+          "observed_at": 3,
+          "day": "D1",
+          "quality": "valid",
+          "price": "105"
+        }
+      ],
+      "expected_states": [
+        "signal"
+      ]
+    },
+    {
+      "id": "trail-gap",
+      "card": "TW-C06",
+      "config": {
+        "activation": "100",
+        "threshold": "5"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "110"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "price": "104",
+          "gap": true
+        }
+      ],
+      "expected_states": [
+        "needs_reconciliation"
+      ]
+    },
+    {
+      "id": "trail-percent-hit",
+      "card": "TW-C07",
+      "config": {
+        "activation": "100",
+        "threshold": "10"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "100"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "price": "120"
+        },
+        {
+          "time": 3,
+          "observed_at": 3,
+          "day": "D1",
+          "quality": "valid",
+          "price": "108"
+        }
+      ],
+      "expected_states": [
+        "signal"
+      ]
+    },
+    {
+      "id": "trail-percent-miss",
+      "card": "TW-C07",
+      "config": {
+        "activation": "100",
+        "threshold": "10"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "120"
+        },
+        {
+          "time": 2,
+          "observed_at": 2,
+          "day": "D1",
+          "quality": "valid",
+          "price": "109"
+        }
+      ],
+      "expected_states": []
+    },
+    {
+      "id": "notice-cooldown",
+      "card": "TW-C23",
+      "config": {
+        "threshold": "100",
+        "cooldown": 10
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "100"
+        },
+        {
+          "time": 5,
+          "observed_at": 5,
+          "day": "D1",
+          "quality": "valid",
+          "price": "101"
+        },
+        {
+          "time": 11,
+          "observed_at": 11,
+          "day": "D1",
+          "quality": "valid",
+          "price": "102"
+        }
+      ],
+      "expected_states": [
+        "notification",
+        "notification"
+      ]
+    },
+    {
+      "id": "notice-miss",
+      "card": "TW-C23",
+      "config": {
+        "threshold": "100"
+      },
+      "events": [
+        {
+          "time": 1,
+          "observed_at": 1,
+          "day": "D1",
+          "quality": "valid",
+          "price": "99"
+        }
+      ],
+      "expected_states": []
+    }
+  ]
+}

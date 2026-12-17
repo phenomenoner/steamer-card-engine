@@ -1,0 +1,71 @@
+.deck-composition {
+  background: var(--mc-panel, #142026);
+  color: var(--mc-text, #eff1f5);
+  border: 1px solid var(--mc-border, #33454e);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 26px);
+  font-family: var(--mc-sans, system-ui);
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+.deck-composition :is(h2, h3, h4, p, dl, dd, ul, ol) { margin: 0; }
+.deck-composition header p, .deck-composition label > span, .deck-composition dt,
+.deck-sources li > span, .deck-sources li > div, .deck-bindings span {
+  color: var(--mc-muted, #a7babf);
+}
+.deck-composition header p { margin-top: 5px; }
+.deck-composition form { display: grid; gap: 16px; margin: 20px 0; }
+.deck-composition fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid var(--mc-border, #33454e);
+  border-radius: 8px;
+}
+.deck-composition legend { padding: 0 6px; font-weight: 650; }
+.deck-composition label { display: grid; gap: 4px; min-width: 0; }
+.deck-composition label > span, .deck-sources li, .deck-bindings span { font-size: 14px; }
+.deck-composition :is(select, input, button) {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--mc-border, #33454e);
+  background: var(--mc-bg, #0d1519);
+  color: inherit;
+  padding: 7px 10px;
+  font: inherit;
+}
+.deck-composition :is(select, input) { width: 100%; min-width: 0; }
+.deck-composition button { justify-self: start; cursor: pointer; }
+.deck-composition button:disabled { opacity: .55; cursor: default; }
+.deck-composition button:enabled:hover { border-color: var(--mc-accent, #7299e0); }
+.deck-composition :is(button, input, select):focus-visible { outline: 3px solid var(--mc-accent, #7299e0); outline-offset: 2px; }
+.deck-composition .deck-submit { background: var(--mc-accent, #7299e0); color: #0d1523; border-color: transparent; font-weight: 700; }
+.deck-sources, .deck-bindings, .deck-diagnostics { display: grid; gap: 8px; padding: 0; list-style: none; }
+.deck-sources dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin-top: 8px; }
+.deck-wire { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.deck-wire label { flex: 1 1 185px; }
+.deck-wire + .deck-wire { border-top: 1px solid var(--mc-border, #33454e); padding-top: 10px; }
+.deck-outcome { display: grid; gap: 8px; border-top: 1px solid var(--mc-border, #33454e); padding-top: 14px; }
+.deck-outcome h4 { margin-top: 6px; }
+.deck-composition .deck-order { display: flex; flex-wrap: wrap; column-gap: 2.5em; padding-left: 1.65em; list-style: decimal; }
+.deck-bindings li, .deck-diagnostics li { display: grid; gap: 2px; }
+.deck-diagnostics li { border-left: 2px solid var(--mc-warn, #f3ce84); padding-left: 10px; }
+.deck-diagnostics strong { color: var(--mc-warn, #f3ce84); }
+.deck-composition { --mc-bg:#f1f4fa; --mc-panel:#ffffff; --mc-border:#d3d8e1; --mc-text:#152946; --mc-muted:#4a5975; --mc-accent:#2959af; --mc-warn:#89521a; color-scheme:light; height:100%; max-height:100%; overflow:auto; border:0; border-radius:0; padding:20px 24px; background:#f1f4fa; display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(260px, .8fr); grid-template-rows:auto 1fr; gap:14px; align-items:start; }
+.deck-composition header { grid-column:1 / -1; }
+.deck-composition h2 { font-size:27px; }
+.deck-composition form, .deck-outcome { background:#ffffff; border:1px solid #d3d8e1; border-radius:10px; padding:16px; margin:0; min-width:0; }
+.deck-composition form { gap:10px; }
+.deck-composition fieldset { padding:10px; gap:8px; }
+.deck-composition :is(select,input,button) { min-height:38px; background:#f5f7fa; }
+.deck-composition .deck-submit { background:#2959af; color:#ffffff; }
+.deck-sources { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+.deck-outcome { align-content:start; }
+@media(max-width:760px) { .deck-composition { display:block; height:auto; } .deck-composition form,.deck-outcome { margin-top:14px; } }
+@media(min-width:761px) { .deck-composition { padding-top:14px; padding-bottom:14px; gap:10px; } .deck-composition form { gap:8px; } }

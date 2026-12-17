@@ -1,0 +1,27 @@
+{
+  "schema": "steamer-tw-derivatives/v1", "origin": "synthetic",
+  "calendar": {
+    "source": "Synthetic explicit calendar and night session mapping, not an exchange calendar",
+    "business_dates": ["2026-12-11", "2026-12-14", "2026-12-16", "2027-01-20"],
+    "night_sessions": [{"open_date": "2026-12-11", "trading_date": "2026-12-14"}]
+  },
+  "contracts": [
+    {"id": "SYNF:2026-12:future", "product": "SYNF", "kind": "future", "delivery_month": "2026-12", "last_trade_date": "2026-12-16", "currency": "TWD", "multiplier": "200", "tick": "1", "product_constraints": {"night_supported": true, "source": "synthetic"}},
+    {"id": "SYNF:2027-01:future", "product": "SYNF", "kind": "future", "delivery_month": "2027-01", "last_trade_date": "2027-01-20", "currency": "TWD", "multiplier": "200", "tick": "1", "product_constraints": {"night_supported": true, "source": "synthetic"}},
+    {"id": "SYNO:2026-12:option:call:20000", "product": "SYNO", "kind": "option", "delivery_month": "2026-12", "last_trade_date": "2026-12-16", "currency": "TWD", "multiplier": "50", "tick": "1", "strike": "20000", "right": "call", "product_constraints": {"exercise_style": "unknown", "night_supported": true, "source": "synthetic"}}
+  ],
+  "margin": [
+    {"contract": "SYNF:2026-12:future", "known_at": "2026-12-11T09:00:00+08:00", "amount": "100000"},
+    {"contract": "SYNF:2026-12:future", "known_at": "2026-12-11T16:00:00+08:00", "amount": "110000"},
+    {"contract": "SYNF:2027-01:future", "known_at": "2026-12-11T09:00:00+08:00", "amount": "105000"},
+    {"contract": "SYNO:2026-12:option:call:20000", "known_at": "2026-12-11T09:00:00+08:00", "amount": "30000"}
+  ],
+  "roll_authorizations": [{"from": "SYNF:2026-12:future", "to": "SYNF:2027-01:future"}],
+  "events": [
+    {"id": "friday-night", "kind": "order", "at": "2026-12-11T15:00:00+08:00", "contract": "SYNF:2026-12:future", "side": "buy", "lots": 1, "price": "20000"},
+    {"id": "saturday-night", "kind": "order", "at": "2026-12-12T01:00:00+08:00", "contract": "SYNF:2026-12:future", "side": "sell", "lots": 2, "price": "20001"},
+    {"id": "alias", "kind": "order", "at": "2026-12-11T15:00:00+08:00", "contract": "SYNF:near", "side": "buy", "lots": 1, "price": "20000"},
+    {"id": "option", "kind": "order", "at": "2026-12-11T16:00:00+08:00", "contract": "SYNO:2026-12:option:call:20000", "side": "buy", "lots": 1, "price": "20"},
+    {"id": "roll", "kind": "roll", "at": "2026-12-11T16:00:00+08:00", "contract": "SYNF:2026-12:future", "to_contract": "SYNF:2027-01:future"}
+  ]
+}

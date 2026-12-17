@@ -1,0 +1,16 @@
+{
+  "schema": "steamer-paper-authority/v1",
+  "origin": "synthetic",
+  "context": {
+    "account": "paper-a", "operator": "demo-operator", "market": "TW", "venue": "TWSE",
+    "session": "TW_REGULAR_BOARD_LOT", "mode": "paper", "plan": "paper-plan-v1",
+    "date": "2026-12-08", "max_notional": "250000"
+  },
+  "ttl_ms": 1500,
+  "preview_at": "2026-12-08T09:00:00+08:00",
+  "confirm_at": "2026-12-08T09:00:01+08:00",
+  "request": {
+    "id": "case-1", "operator": "demo-operator", "symbol": "DEMO_A",
+    "side": "sell", "shares": 2000, "limit": "103"
+  }
+}

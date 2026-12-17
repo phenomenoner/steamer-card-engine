@@ -1,0 +1,142 @@
+{
+  "schema": "steamer-verify-batch/v1",
+  "profile": {
+    "schema": "steamer-workshop-profile/v3",
+    "id": "test-child-orders",
+    "name": "母單只成一張時怎麼出場",
+    "source": "superpy-sim",
+    "account_mode": "independent",
+    "sharing": true,
+    "instances": [
+      {
+        "id": "after-full",
+        "deck_id": "tw-c12",
+        "deck_version": 1,
+        "overrides": {
+          "entry": {
+            "lots": "4"
+          }
+        }
+      },
+      {
+        "id": "per-fill",
+        "deck_id": "tw-c13",
+        "deck_version": 1,
+        "overrides": {
+          "entry": {
+            "lots": "4"
+          }
+        }
+      },
+      {
+        "id": "timed-exit",
+        "deck_id": "tw-c21",
+        "deck_version": 1,
+        "overrides": {
+          "exit": {
+            "priority": "1"
+          }
+        }
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "partial-then-reverse",
+      "steps": [
+        {
+          "at": "09:01",
+          "price": "102"
+        },
+        {
+          "at": "09:02",
+          "price": "100",
+          "volume": 1
+        },
+        {
+          "at": "09:03",
+          "price": "110",
+          "volume": 1
+        }
+      ],
+      "expect": {
+        "after-full": {
+          "orders": 1,
+          "buy_lots": 1,
+          "sell_lots": 0,
+          "activated_at": {
+            "child": null
+          },
+          "positions": {
+            "DEMO-A": 1
+          }
+        },
+        "per-fill": {
+          "orders": 2,
+          "activated_at": {
+            "child": "09:02"
+          },
+          "positions": {
+            "DEMO-A": 0
+          },
+          "fills": [
+            {
+              "at": "09:02",
+              "symbol": "DEMO-A",
+              "side": "buy",
+              "lots": 1,
+              "price": "100"
+            },
+            {
+              "at": "09:03",
+              "symbol": "DEMO-A",
+              "side": "sell",
+              "lots": 1,
+              "price": "110"
+            }
+          ]
+        },
+        "timed-exit": {
+          "branch": {
+            "exit": "停利"
+          },
+          "triggered_at": {
+            "exit": "09:03"
+          }
+        }
+      }
+    },
+    {
+      "id": "stop-or-time",
+      "steps": [
+        {
+          "at": "09:01",
+          "price": "100"
+        },
+        {
+          "at": "13:20",
+          "price": "95"
+        },
+        {
+          "at": "13:21",
+          "price": "95"
+        }
+      ],
+      "expect": {
+        "timed-exit": {
+          "orders": 1,
+          "branch": {
+            "exit": "時間"
+          },
+          "triggered_at": {
+            "exit": "13:20"
+          },
+          "sell_lots": 2,
+          "positions": {
+            "DEMO-A": 0
+          }
+        }
+      }
+    }
+  ]
+}

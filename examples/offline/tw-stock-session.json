@@ -1,0 +1,40 @@
+{
+  "schema": "steamer-offline-scenario/v1",
+  "id": "tw-stock-shared-session",
+  "origin": "synthetic",
+  "fill_model": "tw-board-lot-touch-next-v1",
+  "trade_date": "2026-12-08",
+  "cash": "0",
+  "positions": {"DEMO_A": 2000},
+  "session_fixture": {"account": "paper-tw", "subscription_limit": 1},
+  "expected": {
+    "session": 12,
+    "ignored_quote": 6,
+    "ready_quote": 2,
+    "intent": 1,
+    "paper_order": 1,
+    "paper_fill": 1
+  },
+  "events": [
+    {"id":"login-timeout","kind":"session","action":"connect","outcome":"login_timeout","at":"2026-12-08T09:00:00+08:00"},
+    {"id":"select-before-login","kind":"session","action":"select_account","account":"paper-tw","at":"2026-12-08T09:00:01+08:00"},
+    {"id":"init-failed","kind":"session","action":"connect","outcome":"credential_init_failed","at":"2026-12-08T09:00:02+08:00"},
+    {"id":"initial-login","kind":"session","action":"connect","outcome":"ok","at":"2026-12-08T09:00:03+08:00"},
+    {"id":"wrong-account","kind":"session","action":"select_account","account":"other-paper","at":"2026-12-08T09:00:04+08:00"},
+    {"id":"select-account","kind":"session","action":"select_account","account":"paper-tw","at":"2026-12-08T09:00:05+08:00"},
+    {"id":"subscribe-primary","kind":"session","action":"subscribe","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","consumer":"exit-card","at":"2026-12-08T09:00:06+08:00"},
+    {"id":"subscribe-shared","kind":"session","action":"subscribe","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","consumer":"monitor-card","at":"2026-12-08T09:00:07+08:00"},
+    {"id":"odd-lot-over-budget","kind":"session","action":"subscribe","symbol":"DEMO_A","venue":"TWSE","session":"TW_INTRADAY_ODD_LOT","consumer":"odd-lot-observer","at":"2026-12-08T09:00:08+08:00"},
+    {"id":"unsubscribed-stock","kind":"quote","symbol":"DEMO_B","venue":"OTC","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:08.100+08:00"},
+    {"id":"trial-quote","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"trial","price":"108","quantity_units":1,"at":"2026-12-08T09:00:09+08:00"},
+    {"id":"old-quote","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:09+08:00","available_at":"2026-12-08T09:00:12.100+08:00"},
+    {"id":"no-volume","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":0,"at":"2026-12-08T09:00:13+08:00"},
+    {"id":"trigger","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:14+08:00","available_at":"2026-12-08T09:00:14.100+08:00"},
+    {"id":"disconnect","kind":"session","action":"disconnect","at":"2026-12-08T09:00:15+08:00"},
+    {"id":"offline-quote","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:16+08:00"},
+    {"id":"reconnect","kind":"session","action":"connect","outcome":"ok","at":"2026-12-08T09:00:17+08:00"},
+    {"id":"reselect","kind":"session","action":"select_account","account":"paper-tw","at":"2026-12-08T09:00:18+08:00"},
+    {"id":"prior-connection","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:17+08:00","available_at":"2026-12-08T09:00:18.100+08:00"},
+    {"id":"fresh-after-reconnect","kind":"quote","symbol":"DEMO_A","venue":"TWSE","session":"TW_REGULAR_BOARD_LOT","match_kind":"regular_trade","price":"108","quantity_units":1,"at":"2026-12-08T09:00:19+08:00","available_at":"2026-12-08T09:00:19.010+08:00"}
+  ]
+}

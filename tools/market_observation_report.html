@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Steamer ｜ 盤中行情回放</title>
+<style>
+:root{color-scheme:light;--text:#132f40;--muted:#536b79;--blue:#155688;--teal:#006961;--br:#d9e3e8;--amber:#975100;--wash:#f1f5f7;--sand:#fff3dc;--ink:#102f3d;font-family:"Segoe UI","Microsoft JhengHei UI","PingFang TC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--text);font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--br)}
+main,.nav{width:min(1136px,calc(100% - 56px));margin:auto}
+.nav,.row,.tools,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,.nav{justify-content:space-between}
+.nav{min-height:66px;padding:12px 0}
+.brand{font-size:21px;letter-spacing:-.5px;font-weight:740}
+.brand svg{width:30px;color:var(--teal)}
+.brand span{font-size:14px;letter-spacing:0;font-weight:600;margin-left:4px;padding-left:14px;border-left:1px solid #cedcdf}
+a{color:var(--blue);text-underline-offset:4px}
+button,a{font-family:inherit}
+button{color:var(--text);font-size:14px;background:white;padding:8px 15px;border:1px solid #c8d7dc;cursor:pointer;line-height:1.4;border-radius:8px}
+button:hover{background:#f0f7f7}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #177a95;outline-offset:3px}
+.controls{display:flex;gap:2px;padding:4px;background:var(--wash);border-radius:10px}
+.controls button{border:none;background:transparent;font-weight:600;flex:1;white-space:nowrap;min-height:36px}
+.controls button[aria-pressed=true]{color:white;background:var(--ink)}
+.tag,.status{display:inline-flex;align-items:center;border-radius:6px;gap:8px;font-weight:650;font-size:13px;padding:4px 11px;white-space:nowrap;background:#e9f2f6;color:#355565}
+.status{background:#e3f3ef;color:var(--teal)}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.warn{color:var(--amber)!important;background:var(--sand)!important}
+.ok{color:var(--teal);background:#e7f5f0}
+strong{font-weight:700}
+main{padding:32px 0}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.34;letter-spacing:.005em}
+h1{font-weight:750;font-size:clamp(25px,3.1vw,36px);margin:9px 0}
+h2{font-size:21px;font-weight:700}h3{font-size:16px}
+p{margin:7px 0;font-size:15px;color:#455f71}
+small,.muted{color:var(--muted);font-size:13px}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.07em;font-size:13px}
+.lead{max-width:960px;font-size:16px;line-height:1.75}
+section{margin:22px 0;background:white;border:1px solid var(--br);border-radius:16px;padding:23px 26px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.grid section{margin:0;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:20px 0;margin:22px 0 18px;background:var(--ink);border:0;color:white}
+.metric{padding:0 24px}.metric+.metric{border-left:1px solid #41616e}
+.metric b{font-size:clamp(26px,2.65vw,34px);display:block;line-height:1.2;margin:7px 0;letter-spacing:-.02em}
+.metric b small{font-size:15px;color:#e4f2f3;font-weight:500;letter-spacing:0;margin-left:5px}
+.metric span{font-size:14px;color:#e4eef1}.metric em{font-size:13px;display:block;color:#b5cfd6;font-style:normal}
+.metric .highlight{color:#ffce88}
+.tablewrap{overflow:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}
+td,th{padding:11px 13px;border-bottom:1px solid #e2eaed}
+th{background:#f4f8f9;color:#4a616d;font-size:13px;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+tbody tr.current{background:#edf8f4}
+tbody tr:hover{background:#f0f7fa}
+sub{vertical-align:baseline;display:block;line-height:1.5;color:var(--muted);font-size:12px}
+.view{background:#f2f6f7;border-radius:10px;margin:14px 0 0;padding:14px 16px;line-height:1.65}
+.view b{color:var(--teal)}
+.help{border-left:3px solid #dd942d;background:#fff7e8;color:#714208;padding:12px 16px;margin:14px 0 0;line-height:1.65;border-radius:2px 8px 8px 2px}
+#plot{margin-top:8px}#plot svg{display:block;width:100%;overflow:visible;font-family:inherit}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span:before{content:"";vertical-align:middle;display:inline-block;background:var(--teal);width:9px;height:9px;border-radius:50%;margin-right:6px}
+.legend span+span:before{background:#f8dbab;width:18px;border-radius:2px}
+.facts{display:grid;grid-template-columns:122px 1fr;gap:10px 14px;margin:13px 0 0}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+#outcome{margin:13px 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
+.key{padding:12px 0;border-top:1px solid var(--br)}
+.key:first-of-type{border:none}
+.key p{margin:4px 0;font-size:14px}
+.big{font-size:24px;font-weight:700;line-height:1.5;color:var(--teal)}
+.track{height:8px;background:#e9f0f3;margin:12px 0 14px;border-radius:6px;overflow:hidden}
+.track i{height:100%;display:block;background:#138879;border-radius:6px}
+details{margin-top:12px}
+summary{font-size:14px;color:var(--blue);font-weight:650;cursor:pointer}
+.hash{font-size:12px;word-break:break-all;font-family:Consolas,monospace}
+#activity .strip{height:18px;display:flex;position:relative;border-radius:3px;overflow:hidden;margin:5px 0 10px;background:#e2eaf0}
+#activity .strip:after{content:"";position:absolute;height:100%;left:var(--mark);background:#132f40;box-shadow:0 0 0 1px #fff;width:2px;transform:translateX(-50%)}
+#activity .s2{background:#138879}#activity .s1{background:#d77b0f}
+#activity .lower{display:flex;justify-content:space-between;gap:12px}
+#slotReadout{display:block;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+#slotSelector{margin:0;width:100%;accent-color:var(--teal);cursor:pointer}
+#activity b{margin-right:10px}#activity .row{margin:10px 0 0}
+@media print{#slotReadout,#slotSelector,#activity .strip:after{display:none}}
+hr{height:1px;border:none;background:#dce5e8;margin:20px 0}
+footer{color:var(--muted);font-size:13px;margin-top:20px}
+footer a{display:inline-block;margin-right:14px}
+[hidden]{display:none!important}
+@media(max-width:850px){.metrics{grid-template-columns:1fr 1fr;gap:18px 0}.metric:nth-child(3){border-left:0}.grid{grid-template-columns:1fr}.metric b{font-size:28px}.metric{padding:0 18px}}
+@media(max-width:620px){body{font-size:14px}.nav,main{width:calc(100% - 26px)}.nav{gap:8px;min-height:0}.brand{font-size:19px}.brand svg{width:26px}main{padding:20px 0}section{padding:17px 14px;border-radius:13px;margin:15px 0}.lead,p{font-size:14px}.metrics{padding:16px 0;margin:16px 0}.metric{padding:0 12px}.metric span,.metric em,.muted,small,.tag,.status{font-size:12px}.metric b{font-size:25px}h1{font-size:25px}h2{font-size:18px}.facts{grid-template-columns:95px 1fr;gap:9px}.controls{width:100%}.key p{font-size:13px}td,th{padding:9px 10px}#rounds table,#rounds tbody,#rounds tr{display:block;white-space:normal}#rounds thead{display:none}#rounds tr{border:1px solid var(--br);margin-bottom:10px;border-radius:10px;padding:5px 10px}#rounds td{display:flex;text-align:right;justify-content:space-between;align-items:center;gap:9px;padding:7px 0;flex-wrap:wrap}#rounds td:before{content:attr(data-label);color:var(--muted);font-size:12px}#rounds td:last-child{border:none}#rounds td sub{display:inline}#rounds .tag{margin-left:auto}#refreshHint{display:none}}
+@media print{body{background:#fff}main,.nav{width:100%}section,.metrics{break-inside:avoid;margin:12px 0;padding:14px}.metric{padding:0 10px}.metric b{font-size:20px}.tablewrap{overflow:visible}td,th{padding:6px;font-size:11px}button,.controls{display:none}.grid{display:block}.grid section{margin:12px 0}*{print-color-adjust:exact}}
+.facts dd{min-width:0;overflow-wrap:anywhere}
+h1{text-wrap:balance}
+@media(max-width:620px){
+ .nav .tools{width:100%;gap:6px}
+ #paper{margin-left:auto;padding:6px 9px;font-size:12px}
+ .brand{min-height:27px}.status,.tag{padding:4px 8px}
+ .eyebrow{letter-spacing:0;font-size:12px}.eyebrow span{display:block}
+ #streams table,#trace table,#basket table{white-space:normal}
+ :is(#trace,#streams,#basket,#variations) table,:is(#trace,#streams,#basket,#variations) tbody{display:block}
+ :is(#trace,#streams,#basket,#variations) thead{display:none}
+ :is(#trace,#streams,#basket,#variations) tr{display:grid;margin-bottom:10px;border:1px solid var(--br);border-radius:9px;padding:8px 10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ :is(#trace,#streams,#basket,#variations) td{text-align:left;padding:0 2px;border:0;font-size:14px}
+ :is(#trace,#streams,#basket,#variations) td:first-child{grid-column:1/-1;display:flex;gap:10px;align-items:baseline;color:var(--blue);font-weight:700;font-size:15px;border-bottom:1px solid var(--br)}
+ :is(#trace,#streams,#basket,#variations) td:before{content:attr(data-label);display:block;font-weight:400;color:var(--muted);font-size:12px}
+ #basket td:last-child{grid-column:1/-1}
+ #basket sub{display:inline;padding-left:5px}
+ #gapTable td,#gapTable th{padding:7px 4px;font-size:12px}
+ #gapTable .tag{padding:2px 4px}
+}
+@media(max-width:360px){.nav .tools{gap:5px}#paper{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 7 14 1h15l-12 6zM2 11h15l12-6v6l-12 6H2zm0 10h15l12-6v6l-12 6H2z"/></svg>Steamer<span>盤中行情回放</span></div><div class="tools"><span id="session" class="status"></span><span class="tag">離線試算 · 無實單</span><button id="paper">列印報告</button></div></div></header>
+<main>
+<div class="eyebrow" id="day"></div>
+<h1 id="title">6116 彩晶</h1>
+<p class="lead" id="lead"></p>
+<section class="metrics" id="metrics" aria-label="錄製摘要"></section>
+<section>
+ <div class="row"><h2>成交之間，隔了多久？</h2><div class="legend"><span>整張成交價</span><span>逾 30 秒沒有新成交</span></div></div>
+ <div id="plot"></div>
+ <div id="plotNote" class="muted"></div>
+ <details><summary>查看超過 3 秒的間隔</summary><div class="tablewrap" id="gapTable"></div></details>
+ <div id="activity" hidden>
+  <hr><h3>同樣的三秒，兩檔都有成交嗎？</h3>
+  <p class="muted" id="activityNote"></p>
+  <div id="activityBands"></div>
+  <div class="lower muted"><span id="slotBegin"></span><span id="slotEnd"></span></div>
+  <input type="range" id="slotSelector" aria-label="選擇三秒區間" aria-describedby="slotReadout" min="0" value="0" step="1">
+  <output id="slotReadout" for="slotSelector"></output>
+  <p class="muted">灰底表示這格未錄到成交，綠色表示至少一筆的成交時間與本機收件時間落在同一格。橘色表示有成交，但收件時間都在別格。兩端時鐘可能有偏差。這裡只看市場成交，無法證明委託能成交或到期能平倉。</p>
+ </div>
+</section>
+<section id="simulate">
+ <div class="row"><h2>同一段行情，換個成交假設</h2><div class="controls" role="group" aria-label="成交假設"><button id="book" aria-pressed="false">當下買賣盤</button><button id="print" aria-pressed="true">等下一筆成交</button></div></div>
+ <div id="outcome" aria-live="polite"></div>
+ <p id="model"></p>
+ <div class="tablewrap" id="rounds"></div>
+ <div class="help" id="warning"></div>
+ <details><summary>查看各段的觸發價、時間與對應紀錄</summary><div class="tablewrap" id="trace"></div></details>
+ <p class="muted" id="rules"></p>
+ <hr>
+ <h3>改成三格或多等 30 秒，結果會變嗎？</h3>
+ <p class="muted">每列使用相同的片段起點、買價條件與上方選定的成交假設。費損為進場前的保守試算，不含無法出場的後果。</p>
+ <div id="variations" class="tablewrap"></div>
+ <div id="variationNote" class="muted"></div>
+</section>
+<div class="grid">
+ <section id="quality"><h2>行情能用的時間</h2><div id="freshness"></div></section>
+ <section id="check"><h2>這輪驗證到哪裡</h2><div id="evidence"></div></section>
+</div>
+<section>
+ <div class="row"><h2>本機收到的行情</h2><span id="aligned" class="tag"></span></div>
+ <div class="tablewrap" id="streams"></div>
+ <p id="boundary"></p><div id="value"></div>
+ <details><summary>查看收件時間與錄製狀態</summary><div id="times"></div></details>
+</section>
+<section id="peers">
+ <div class="row"><h2>同時段公開行情</h2><span class="tag">證交所 · 間隔取樣</span></div>
+ <p id="publicText"></p>
+ <div class="tablewrap" id="basket"></div>
+ <p class="muted" id="note"></p>
+</section>
+<section>
+ <h2>下個交易日怎麼接續</h2>
+ <div class="key"><h3>1　先看成交間隔與買賣盤</h3><p>當天重新查證交所當沖名單和當日商品檔，再錄一段整張行情。先確認有足夠的即時成交及可用買一，並重播出場。單看成交量或價格，無法確認能在指定秒數內賣掉。</p></div>
+ <div class="key"><h3>2　核對版本和本人當次授權</h3><p>正式站需要同版獨立驗證通過、當日預檢和本人確認。帳戶資格、現金、庫存與未結委託都要重查。舊錄製、舊限價和模擬結果都不授權交易。</p></div>
+ <div class="key"><h3>3　用本戶券商紀錄完成交易驗收</h3><p>只能用本戶實際發生的委託、成交、回呼和查詢結果來核對。需另外查明未結委託和新增部位是否歸零。出場單即使送出也可能未成交。</p></div>
+ <hr><details><summary>檔案完整性與分析版本</summary><p class="muted">數值為 SHA-256。盤中分析只計入讀取當下的完整行。原始資料保留在本機，請勿公開上傳。</p><div id="files"></div></details>
+</section>
+<footer>
+ <div id="generated"></div>
+ <a href="https://www.twse.com.tw/zh/trading/day-trading.html" target="_blank" rel="noreferrer">證交所當沖名單</a>
+ <a href="https://superpy.kgieworld.com.tw/kgipythonapi/guide/tw/swQuoteSubscribe" target="_blank" rel="noreferrer">SuperPy 原始行情</a>
+ <a href="https://superpy.kgieworld.com.tw/kgipythonapi/guide/tw/orderTSECreditInfo" target="_blank" rel="noreferrer">SuperPy 現股當沖碼</a>
+ <a href="./summary.json">分析資料 JSON</a>
+</footer>
+</main>
+<noscript>這份本機報告需要啟用 JavaScript 才能檢視。也可直接讀取同目錄的 summary.json。</noscript>
+<script id="data" type="application/json">__OBSERVATION_JSON__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent);
+const {recording:r, timeline:t, public:pub, context:c, replay:rep, freshness:f}=data;
+const esc=v=>String(v??"—").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt=v=>v==null?"—":Number(v).toLocaleString("zh-TW",{maximumFractionDigits:3});
+const percent=(a,b)=>b?Math.round(1000*a/b)/10+"%":"—";
+const time=v=>String(v??"").slice(11,19)||"—";
+const hms=v=>v?String(v).slice(0,8):"—";
+const sec=s=>{const a=s.split(":");return +a[0]*3600 + +a[1]*60 + +a[2]};
+const shown=(id,v)=>{el(id).textContent=v};
+const markup=(id,v)=>{el(id).innerHTML=v};
+function table(id,cols,rows){
+ markup(id,`<table><thead><tr>${cols.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr class="${row.focus?'current':''}">${row.map((v,i)=>`<td data-label="${esc(cols[i])}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+}
+function facts(items){return `<dl class="facts">${items.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`}
+function tag(v,cls=""){return `<span class="tag ${cls}">${esc(v)}</span>`}
+function metric(label,v,unit,note,cls=''){
+ return `<div class="metric"><span>${esc(label)}</span><b class="${cls}">${esc(v)}<small>${esc(unit)}</small></b><em>${esc(note)}</em></div>`;
+}
+function renderPublic(){
+ document.title="Steamer ｜ 公開行情觀察";
+ document.querySelector(".brand span").textContent="公開行情觀察";
+ for(const id of ["plot","simulate","streams"])el(id).closest("section").remove();
+ el("quality").closest(".grid").remove();
+ shown("session","只讀本機快照");
+ shown("day",`證交所　／　${data.day}　台北時間`);
+ const complete=pub.valid>0&&!pub.conflict;
+ shown("title",!pub.valid?"尚無可用的同日快照":pub.conflict?"同日價格範圍不一致":"公開行情觀察");
+ const partial=Object.values(pub.sources).some(s=>s.partialBytes);
+ const status=!pub.valid?"目前只有空檔、錯誤或不符當日的資料。":pub.conflict?"不同批次回傳的價格界限有衝突。":
+  `最近一次有效收件為 ${hms(pub.lastReceived)}，6116 最新行情時戳為 ${hms(pub.lastQuote)}。`;
+ shown("lead",status+(partial?"已跳過未寫完的最後一行。":"")+"要讀取新資料，請再執行一次開啟報告的指令。無須登入。");
+ markup("metrics",[
+  metric("6116 有效快照",fmt(pub.valid),"筆",`共查詢 ${fmt(pub.requests)} 次，排除 ${fmt(pub.requests-pub.valid)} 次`,complete?"":"highlight"),
+  metric("不同行情時戳",fmt(pub.distinct),"組",`6116 重複 ${fmt(pub.valid-pub.distinct)} 次`),
+  metric("收件與行情時差",fmt(pub.lag_s.p50),"秒","6116 中位數，含快取及時差"),
+  metric("共同五分鐘區間",fmt(pub.common.length),"組",`${Object.keys(pub.peers).length} 檔有時段內快照`),
+ ].join(""));
+}
+function renderActivity(grid){
+ if(!grid?.count)return;
+ const codes=["6116","2330"],labels=["未錄到成交","成交與收件跨格","成交與收件同格"];
+ const n=grid.count;
+ el("activity").hidden=false;
+ shown("activityNote",`兩檔從首筆到末筆成交的共同時段，切成 ${fmt(n)} 個互不重疊的完整三秒區間。以成交時間歸格，不計試撮與五檔更新。`);
+ markup("activityBands",codes.map(code=>{
+   const row=grid.symbols[code];
+   const strips=row.states.match(/0+|1+|2+/g).map(s=>`<i class="s${s[0]}" style="flex:${s.length}"></i>`).join("");
+   return `<div class="row"><b>${code}　${code==="6116"?"彩晶":"台積電"}</b><span>有成交 ${fmt(row.withTrade)} / ${fmt(n)} 格（${percent(row.withTrade,n)}） · 同格收到 ${fmt(row.sameSlot)} 格</span></div><div class="strip" aria-hidden="true">${strips}</div>`;
+ }).join(""));
+ shown("slotBegin",hms(grid.start));shown("slotEnd",hms(grid.end));
+ const slider=el("slotSelector");
+ slider.max=n-1;
+ function clock(i){
+   const s=sec(grid.start)+i*grid.seconds;
+   return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,"0")).join(":");
+ }
+ function select(){
+   const i=Number(slider.value);
+   const label=`${clock(i)} 至 ${clock(i+1)} 前`;
+   el("activity").style.setProperty("--mark",100*(i+.5)/n+"%");
+   slider.setAttribute("aria-valuetext",label);
+   shown("slotReadout",label+"　"+codes.map(code=>code+" "+labels[grid.symbols[code].states[i]]).join("　"));
+ }
+ slider.oninput=select;
+ select();
+}
+function renderReplay(){
+renderActivity(r.activity);
+const main=r.symbols["6116"],control=r.symbols["2330"],lag=r.latency["6116"];
+const pauses=t.pauses.filter(x=>x[2]>30), longest=[...t.pauses].sort((a,b)=>b[2]-a[2])[0];
+const problems=Object.keys(r.issues), ok=!problems.length;
+const paired=(main.paired||0)+(control.paired||0);
+const verifiedExit=r.ended&&r.logout&&r.rawShutdown.includes("DISCONNECTED");
+shown("session",verifiedExit?"已退訂、斷線並登出":r.ended&&r.logout?"登出呼叫已結束":r.ended?"未確認登出":"尚無結束紀錄");
+if(!verifiedExit)el('session').classList.add("warn");
+markup("day",`6116 彩晶　／　${esc(r.day)} <span>台北時間 ${esc(hms(r.first["6116"]))} – ${esc(hms(r.last["6116"]))}</span>`);
+const a=rep.models?.book, b=rep.models?.print;
+const risk=rep.windows?.some(w=>w.held);
+shown("title",!ok?"錄製有待核對的項目":risk?"到期時可能還沒有新成交":"整張成交與五檔觀測");
+shown("lead",!ok?`偵測到 ${problems.length} 類資料異常，暫停出場試算。請先核對錄製完整性。`:
+ b?.windows?`共回放 ${b.windows} 段。若假設能按當時買賣盤成交，有 ${a.states.flat||0} 段完成模擬來回。若等下一筆符合限價的成交，有 ${b.states.flat||0} 段完成來回，${b.held} 段仍有模擬部位。這些數字不代表真實成交機率。`:
+ "以下為本機收錄的整張行情。錄製本身不會送單，市場成交也不代表本戶成交。");
+markup("metrics",[
+ metric("6116 市場成交",fmt(main.trade||0),"筆",`另有 ${fmt(main.book||0)} 次五檔更新`),
+ metric("最長成交間隔",fmt(lag.trade_gap_s?.max),"秒",`中位數 ${fmt(lag.trade_gap_s?.p50)} 秒`,pauses.length?"highlight":""),
+ metric("超過 30 秒",fmt(pauses.length),"次",`共 ${fmt(Math.max(0,t.trades.length-1))} 段相鄰成交`),
+ metric("符合進場行情條件",percent(f.within,f.seconds),"",f.seconds?`每秒檢查，${fmt(f.within)} / ${fmt(f.seconds)} 秒`:"本日沒有適用試算")
+].join(""));
+function renderPlot(){
+ const trades=t.trades, target=el("plot");
+ if(!trades.length){shown("plot","沒有可供繪圖的整張成交。");return}
+ const W=Math.max(267,target.clientWidth),H=W<550?188:208,L=49,R=16,T=23,B=32;
+ const begin=sec(trades[0][0]),end=sec(trades[trades.length-1][0]);
+ const prices=trades.map(x=>x[1]),level=Array.from(new Set(prices)).sort((x,y)=>x-y);
+ const lo=level[0],hi=level[level.length-1];
+ const x=v=>L+(sec(v)-begin)*(W-R-L)/Math.max(1,end-begin);
+ const y=p=>hi===lo?H/2:T+(hi-p)*(H-T-B)/(hi-lo);
+ let body="";
+ for(const [s,e,n] of pauses)body+=`<rect x="${x(s)}" y="6" width="${x(e)-x(s)}" height="${H-B+1}" rx="3" fill="#fce7c4"><title>${esc(s)} 至 ${esc(e)}，相隔 ${fmt(n)} 秒</title></rect>`;
+ const levels=level.length<=6?level:Array.from({length:5},(_,i)=>level[Math.round((level.length-1)*i/4)]);
+ for(const p of levels){
+   body+=`<path d="M${L} ${y(p)}H${W-R}" stroke="#d3e1e3" stroke-dasharray="3 3"/><text x="${L-9}" y="${y(p)+4}" text-anchor="end">${p.toFixed(2)}</text>`;
+ }
+ let lastX=-1000;
+ for(let s=Math.ceil(begin/60)*60;s<=end;s+=60){
+   const label=new Date(s*1000).toISOString().slice(11,16),pos=x(label+":00");
+   if(pos-lastX<57||pos>W-23)continue;
+   lastX=pos;
+   body+=`<text x="${pos}" y="${H-6}" text-anchor="middle">${label}</text>`;
+ }
+ // Disjoint circles preserve the places with no trades.
+ for(const [when,p,qty,seq] of trades){
+   body+=`<circle cx="${x(when)}" cy="${y(p)}" r="${W<480?2.25:3.45}" fill="#007970" fill-opacity=".82" stroke="white" stroke-width=".7"><title>${esc(when)}　${p.toFixed(2)} 元　量 ${fmt(qty)}　#${fmt(seq)}</title></circle>`;
+ }
+ target.innerHTML=`<svg role="img" aria-label="6116 逐筆成交價與間隔，詳細時間列於下方" width="${W}" height="${H}" fill="#526d78" font-size="12">${body}</svg>`;
+}
+renderPlot();
+if(typeof ResizeObserver!=="undefined"){new ResizeObserver(renderPlot).observe(el("plot"))}
+shown("plotNote",longest?`最長間隔從 ${longest[0]} 到 ${longest[1]}，共 ${fmt(longest[2])} 秒。圖中只畫實際收到的市場成交，不用五檔更新補點。`:"本段未觀測到超過 3 秒的成交間隔。");
+table("gapTable",["前一筆成交","下一筆成交","間隔秒數"],[...t.pauses].sort((x,y)=>y[2]-x[2]).map(([s,e,n])=>[esc(s),esc(e),n>30?tag(fmt(n),"warn"):fmt(n)]));
+const why={flat:"模擬已平倉",timeout_gap:"到期缺新行情",no_quote:"未等到即時行情",no_entry:"未達進場條件",no_fill:"進場未成交",no_sell:"出場未成交",price:"賣一超出範圍",residual:"需要接手",guard:"保護機制擋下",budget:"超出預算",incomplete:"未完成核對"};
+const trigger={profit:"停利",stop:"停損",timeout:"到期"};
+function model(key){
+ const bucket=rep.models[key],sorted=rep.windows.filter(w=>w.model===key);
+ const rows=rep.variations.map(v=>{
+   const item=v.models[key];
+   const line=[fmt(v.ticks)+" 格 / "+fmt(v.hold)+" 秒", fmt(item.buys),
+    fmt(item.states.flat||0),fmt(item.held),fmt(item.states.timeout_gap||0),fmt(v.reserve)+" 元"];
+   line.focus=v.ticks===rep.plan.profit&&v.hold===rep.plan.hold;
+   return line;
+ });
+ table("variations",["停損利 / 持有","買進","已平倉","仍持有","其中到期缺行情","費損預留"],rows);
+ shown("variationNote",rep.variations.every(v=>v.models[key].held>0)?
+   "各組都有未平倉的片段。只調整停損利距離或持有秒數，仍無法排除出場風險。":
+   "相同錄製重播多次，無法從這些結果推算其他時段的成功率。");
+ for(const k of ['book','print'])el(k).setAttribute('aria-pressed',k===key?"true":"false");
+ shown("outcome",`${bucket.windows} 段中，${bucket.buys} 段模擬買到，${bucket.states.flat||0} 段完成出場，${bucket.held} 段仍須接手`);
+ shown("model",key==="book"?"以當時有效的賣一買進、買一賣出，須有可見數量且符合限價。假設排隊和送單延遲不影響成交。":"送出模擬委託後，等另一筆符合限價的整張成交才假設買到或賣掉。市場出現這個價量，也無法證明本戶能排到。");
+ const side=f=>f?`<strong>${esc(f.price)}</strong> <sub>${esc(f.at)}</sub>`:"—";
+ table("rounds",["模擬起點","假設買進","假設賣出","觸發","結果","費損試算"],sorted.map(w=>[
+   esc(hms(w.start)),side(w.fills[0]),side(w.fills[1]),esc(trigger[w.winner]||"—"),
+   tag(why[w.state]||"待核對",w.held?"warn":w.state==="flat"?"ok":""),
+   w.cost!=null?fmt(w.cost)+" 元":w.held?"未平倉":"—"]));
+ table("trace",["起點","買進限價","停利 / 停損","到期時間","下筆成交收件","超過到期","買進對應序號"],sorted.map(w=>[
+   esc(hms(w.start)),esc(w.ask),w.target?esc(w.target+" / "+w.stop):"—",esc(w.expiry),esc(w.nextDelivery),
+   w.waitSeconds!=null?fmt(w.waitSeconds)+" 秒":"—",w.fills.length?"#"+fmt(w.fills[0].seq):"—"]));
+ const gaps=sorted.filter(w=>w.state==="timeout_gap"&&w.waitSeconds!=null);
+ const detail=gaps.length?`例如 ${hms(gaps[0].start)} 這段，模擬持有到 ${gaps[0].expiry}。本機在 ${gaps[0].nextDelivery} 才收到到期後第一筆成交，相隔 ${fmt(gaps[0].waitSeconds)} 秒。`:"";
+ shown("warning",`到期後最多再等 3 秒確認成交時間及雙邊報價。超過期限仍缺行情就停止自動出場，需要人工核對部位。${detail}`);
+ const p=rep.plan,e=rep.estimate;
+ shown("rules",`每段各自從空帳本開始，長 ${rep.window_seconds} 秒。先等最長 30 秒取得有效價差，固定賣一後假設花 ${rep.confirm_seconds} 秒確認。每段最多買進一張，買價上限 ${p.limit} 元，停利與停損各 ${p.profit} 格，持有 ${p.hold} 秒。預留資金 ${fmt(e.principal)} 元、費損估算 ${fmt(e.reserve)} 元，低於 ${fmt(p.budget)} 元預算。限價未能平倉時，損失可能超過預算。序號對應 quotes 檔的 capture_seq。`);
+}
+if(rep.windows?.length){
+ for(const k of ["book","print"])el(k).onclick=()=>model(k);
+ model("print");
+}else{
+ const reason={date:"錄製日沒有對應的 6116 設定，不沿用其他日期的限價。",bounds:"缺少一致的當日公開價格上下限。",quality:"資料完整性仍待核對。"};
+ markup("simulate",`<h2>情境回放尚未執行</h2><p>${esc(reason[rep.skip]||"尚未錄滿可獨立重播的時間區間。")}</p>`);
+}
+
+
+if(f.seconds){
+ markup("freshness",`<div class="big">${fmt(f.within)} / ${fmt(f.seconds)} 秒</div>
+ <div class="track"><i style="width:${percent(f.within,f.seconds)}"></i></div>
+ <p>行情每秒檢查一次。關鍵在於同時有夠新的成交和雙邊掛單。即使五檔一直更新，上一筆成交仍可能太舊。</p>
+ ${facts([["成交與報價夠新",fmt(f.recent)+" 秒"],["價差一格以內",fmt(f.tight)+" 秒"],["再符合價格限制",fmt(f.within)+" 秒"]])}
+ <p class="muted">採同一套 3 秒時效檢查。這是行情覆蓋率，沒有計入帳戶、審查或人工確認。</p>`)
+}else{shown("freshness","沒有足夠的同日設定或有效即時行情。")}
+const opening=c.opening;
+markup("evidence",`<div class="key"><h3>${c.lockedAt?"正式站送單維持鎖定":"本報告沒有交易功能"}</h3><p>${c.lockedAt?esc(c.lockedAt)+" 本機檢查時，本版尚未取得獨立驗證通過紀錄。":""}行情資料來自唯讀訂閱，所有委託和部位試算只在記憶體執行。</p></div>`+
+ (opening?`<div class="key"><h3>${esc(opening.subject)} 開盤唯讀驗收</h3>
+ <p>${tag(fmt(opening.pass)+" 通過","ok")} ${tag(fmt(opening.missing)+" 缺證","warn")} ${tag(fmt(opening.fail)+" 失敗")}</p>
+ <p>仍缺本戶委託、成交、交易回呼及查詢關聯。市場成交不能補這四項。</p></div>`:"")+
+ `<div class="key"><h3>錄製連線</h3><p>${esc(el('session').textContent)}。${c.exitedAt?"在 "+esc(c.exitedAt)+" 核對，這次錄製的視窗及工作程序均已退出。":""}</p></div>`);
+markup("aligned",ok?tag(fmt(paired)+" 筆對上原始回呼","ok"):tag("請核對完整性","warn"));
+el("aligned").className="";
+table("streams",["上市整張","成交筆數","五檔次數","配對筆數","交付中位數","交付 P95","最長成交間隔"],
+ ["6116","2330"].map(k=>{
+  const v=r.symbols[k],s=r.latency[k];
+  return [k==="6116"?"6116 彩晶":"2330 台積電",fmt(v.trade||0),fmt(v.book||0),fmt(v.paired||0),
+   fmt(s.delivery_ms?.p50)+" 毫秒",fmt(s.delivery_ms?.p95)+" 毫秒",fmt(s.trade_gap_s?.max)+" 秒"];
+ }));
+shown("boundary",ok?`原始回呼與公開行情按錄製順序配對，核對代號、事件種類與時間。實際成交另核對價量。排除其他類型 ${fmt((main.other||0)+(control.other||0))} 筆。可核對的範圍從本機 Python 回呼開始，無法證明傳輸途中沒有遺漏。`:
+ `異常項目包含 ${problems.join("、")}。只顯示可讀取的資料。`);
+const val=Object.values(r.valueTicks).reduce((x,y)=>x+y,0);
+const vproblems=Object.keys(r.valueProblems);
+const noPermission=vproblems.includes("QUOTE_SERVER_NO_PERMISSION_SUBSCRIPTION");
+const tooMany=vproblems.includes("QUOTE_SERVER_TOO_MANY_CONNECTIONS");
+markup("value",`<div class="view"><strong>加值逐筆</strong>　${!r.valueRequested?"本輪未啟用":`收到 ${fmt(val)} 筆。${tooMany?"服務回報連線數過多。":""}${noPermission?"收到訂閱權限不足訊息。":""}${vproblems.length?"本機列出訂閱不代表伺服器已供應行情。":""}`}</div>`);
+markup("times",facts([["開始登入",time(r.stamps.login)],["SDK 登入完成",time(r.stamps.online)],["本機結束時間",time(r.stamps.ended)],["6116 收件",`${r.first["6116"]||"—"} 到 ${r.last["6116"]||"—"}`],["結束事件",r.rawShutdown.join(" → ")||"無"],["佇列最高待處理",fmt(r.peakQueue)+" 筆"],["加值通道回報",vproblems.join(" · ")||"無"]])+
+ `<p class="muted">交付時間為同一台電腦從 Python 回呼入口到行情交付的單調時鐘差。6116 本機時鐘減去行情時戳的中位數為 ${fmt(lag.wall_ms?.p50)} 毫秒，含兩端時鐘差，無法用來推算網路延遲。登出狀態表示本機登出呼叫已返回，未取得額外的伺服器收據。</p>`);
+}
+if(data.mode==="public-only")renderPublic();else renderReplay();
+const peers=Object.entries(pub.peers||{});
+if(peers.length){
+ const scope=data.mode==="public-only"?"上方統計含單檔查詢。下表":"本表";
+ shown("publicText",`${scope}只比較同一批取樣的 ${peers.length} 檔。每個行情時戳保留一筆，檢查雙邊報價、價差及累計量變化。快照可能落後或重複，不用來觸發進出場。`);
+ const cols=["代號 / 名稱","不同時戳","雙邊報價","價差一格","一格且在價格範圍","每分鐘增量中位數","累計量增加區間"];
+ table("basket",cols,peers.sort(([x],[y])=>(x==="6116"?-1:y==="6116"?1:x.localeCompare(y))).map(([k,v])=>{
+   const row=[esc(k)+"　"+esc(v.name),fmt(v.unique),fmt(v.twoSided),fmt(v.tight),
+   v.inRange==null?"—":`${fmt(v.inRange)} <sub>${percent(v.inRange,v.unique)}</sub>`,
+   fmt(v.medianPerMinute),
+   `${fmt(v.growing)} / ${fmt(v.intervals)} <sub>${percent(v.growing,v.intervals)}</sub>`];
+   row.focus=k==="6116";return row;
+ }));
+ const source=pub.peers["6116"];
+ const range=pub.priceLimit?"價格範圍為賣一 9 至 "+pub.priceLimit+" 元。":"這天沒有指定價格範圍，該欄保留空白。";
+ shown("note",`比較時段為 ${pub.comparisonHours[0]} 起至 ${pub.comparisonHours[1]} 前。6116 取樣時間 ${hms(source?.firstAt)} 至 ${hms(source?.lastAt)}。${range}每 5 分鐘選一批共同快照，要求每檔時戳都落在前後 150 秒內。只比較前後相鄰、資料完整的 ${fmt(pub.common.length)} 組。各檔累計量依實際間隔換算每分鐘增量，沿用公開行情的 v 欄。即使累計量增加，也無法證明 3 秒內有新成交。2330 為對照。所有公開查詢共 ${fmt(pub.requests)} 次，${fmt(pub.valid)} 筆通過 6116 日期與價格邊界核對。`);
+}else if(data.mode==="public-only"){
+ shown("publicText",`目前沒有 ${pub.comparisonHours[0]} 至 ${pub.comparisonHours[1]} 之間可供比較的整批報價。`);
+}else{el("peers").hidden=true}
+const files={...r?.files,...pub.sources};
+const evidence=Object.entries(files).map(([name,v])=>[name,v.sha256]);
+if(c?.sha256)evidence.push(["唯讀驗收與關窗核對摘要",c.sha256]);
+markup("files",[...evidence,...Object.entries(data.sources)].map(([name,hash])=>`<p><b>${esc(name)}</b></p><div class="hash">${esc(hash)}</div>`).join(""));
+shown("generated",`Steamer ｜ 產生於 ${data.generated.slice(0,19).replace("T"," ")}（台北時間） · 單次離線報告，無持續連線。`);
+el("paper").onclick=()=>window.print();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+{
+  "schema": "steamer-timed-fixtures/v1",
+  "origin": "synthetic",
+  "cases": [
+    {
+      "config": {
+        "case": "TW-C14",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 5,
+        "batch": 2
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "cancel",
+          "kind": "report",
+          "at": "2026-12-08T09:01:00+08:00",
+          "order_id": "paper-TW-C14-a",
+          "status": "canceled",
+          "fill": 0
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-09T09:00:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C15",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 5,
+        "batch": 2
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "cancel",
+          "kind": "report",
+          "at": "2026-12-08T09:01:00+08:00",
+          "order_id": "paper-TW-C15-a",
+          "status": "canceled",
+          "fill": 0
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-09T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "partial",
+          "kind": "report",
+          "at": "2026-12-09T09:01:00+08:00",
+          "order_id": "paper-TW-C15-b",
+          "status": "working",
+          "fill": 1
+        },
+        {
+          "id": "c",
+          "kind": "tick",
+          "at": "2026-12-09T09:02:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C16",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 5,
+        "batch": 2
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "filled",
+          "kind": "report",
+          "at": "2026-12-08T09:01:00+08:00",
+          "order_id": "paper-TW-C16-a",
+          "status": "filled",
+          "fill": 2
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-09T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "partial",
+          "kind": "report",
+          "at": "2026-12-09T09:01:00+08:00",
+          "order_id": "paper-TW-C16-b",
+          "status": "working",
+          "fill": 1
+        },
+        {
+          "id": "c",
+          "kind": "tick",
+          "at": "2026-12-09T09:02:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C17",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 2,
+        "batch": 2
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "a2",
+          "kind": "tick",
+          "at": "2026-12-08T09:01:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-09T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "holiday",
+          "kind": "tick",
+          "at": "2026-12-10T09:00:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C18",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 5,
+        "slots": [
+          "09:00:00",
+          "09:01:00",
+          "09:02:00"
+        ]
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-08T09:01:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "c",
+          "kind": "tick",
+          "at": "2026-12-08T09:02:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C19",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 5,
+        "daily_cap": 5,
+        "batch": 2,
+        "slots": [
+          "09:00:00",
+          "09:01:00",
+          "09:02:00"
+        ]
+      },
+      "events": [
+        {
+          "id": "a",
+          "kind": "tick",
+          "at": "2026-12-08T09:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "b",
+          "kind": "tick",
+          "at": "2026-12-08T09:01:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "c",
+          "kind": "tick",
+          "at": "2026-12-08T09:02:00+08:00",
+          "trigger": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "case": "TW-C20",
+        "trade_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ],
+        "target": 2,
+        "daily_cap": 2,
+        "start": "13:00:00",
+        "end": "13:25:00"
+      },
+      "events": [
+        {
+          "id": "early",
+          "kind": "tick",
+          "at": "2026-12-08T12:59:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "exit",
+          "kind": "tick",
+          "at": "2026-12-08T13:00:00+08:00",
+          "trigger": true
+        },
+        {
+          "id": "late",
+          "kind": "tick",
+          "at": "2026-12-08T13:25:00+08:00",
+          "trigger": true
+        }
+      ]
+    }
+  ]
+}

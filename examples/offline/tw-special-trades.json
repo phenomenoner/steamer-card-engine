@@ -1,0 +1,212 @@
+{
+  "schema": "steamer-tw-special-trades/v1",
+  "origin": "synthetic",
+  "quantity_unit": "synthetic_shares",
+  "broker": "D001",
+  "trade_date": "2026-12-08",
+  "accounts": {
+    "paper-a": {
+      "cash": "eligible",
+      "cash_daytrade": "eligible",
+      "margin": "eligible",
+      "short": "eligible",
+      "credit_daytrade": "eligible"
+    }
+  },
+  "products": {
+    "DEMO_A": {
+      "cash": "eligible",
+      "cash_daytrade": "eligible",
+      "margin": "eligible",
+      "short": "eligible",
+      "credit_daytrade": "eligible"
+    },
+    "DEMO_B": {"credit_daytrade":"denied"}
+  },
+  "credit_offset_agreements": {"paper-a":"agreed"},
+  "cases": [
+    {
+      "id": "cash-buy",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "cash",
+      "order_ids": ["N1"],
+      "generic_inventory_shares": 0,
+      "batches": [
+        {
+          "scope": {"Account":"paper-a","StockID":"DEMO_A","BrokerId":"D001","TradeDate":"2026-12-08"},
+          "orders": [{"OrderNo":"N1","Side":"B","OrdClass":"0","Qty":1000,"OrderFunc":"I"}],
+          "events": [],
+          "executions": [
+            {
+              "OrderNo": "N1",
+              "Side": "B",
+              "OrdClass": "0",
+              "MarketNo": "FN1",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash-sell-first",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "cash_daytrade",
+      "order_ids": ["D1","D2"],
+      "generic_inventory_shares": 0,
+      "batches": [
+        {
+          "scope": {"Account":"paper-a","StockID":"DEMO_A","BrokerId":"D001","TradeDate":"2026-12-08"},
+          "orders": [
+            {"OrderNo":"D1","Side":"S","OrdClass":"9","Qty":2000,"OrderFunc":"I"},
+            {"OrderNo":"D2","Side":"B","OrdClass":"0","Qty":1000,"OrderFunc":"I"}
+          ],
+          "events": [],
+          "executions": [
+            {
+              "OrderNo": "D1",
+              "Side": "S",
+              "OrdClass": "9",
+              "MarketNo": "FD1",
+              "DealQty": 2000,
+              "Price": "100",
+              "OrderFunc": "F"
+            },
+            {
+              "OrderNo": "D2",
+              "Side": "B",
+              "OrdClass": "0",
+              "MarketNo": "FD2",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "margin-buy",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "margin",
+      "order_ids": ["M1"],
+      "generic_inventory_shares": 0,
+      "batches": [
+        {
+          "scope": {"Account":"paper-a","StockID":"DEMO_A","BrokerId":"D001","TradeDate":"2026-12-08"},
+          "orders": [{"OrderNo":"M1","Side":"B","OrdClass":null,"Qty":1000,"OrderFunc":"I"}],
+          "events": [{"order_id":"M1","action":"B","order_cond":"MARGIN","task":"NewOrder","status":"Success"}],
+          "executions": [
+            {
+              "OrderNo": "M1",
+              "Side": "B",
+              "OrdClass": null,
+              "MarketNo": "FM1",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-sell",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "short",
+      "order_ids": ["S1"],
+      "generic_inventory_shares": 0,
+      "batches": [
+        {
+          "scope": {"Account":"paper-a","StockID":"DEMO_A","BrokerId":"D001","TradeDate":"2026-12-08"},
+          "orders": [{"OrderNo":"S1","Side":"S","OrdClass":null,"Qty":1000,"OrderFunc":"I"}],
+          "events": [{"order_id":"S1","action":"S","order_cond":"SHORT_SELLING","task":"NewOrder","status":"Success"}],
+          "executions": [
+            {
+              "OrderNo": "S1",
+              "Side": "S",
+              "OrdClass": null,
+              "MarketNo": "FS1",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "credit-pair",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "credit_daytrade",
+      "order_ids": ["CB1","CS1"],
+      "generic_inventory_shares": 0,
+      "batches": [
+        {
+          "scope": {"Account":"paper-a","StockID":"DEMO_A","BrokerId":"D001","TradeDate":"2026-12-08"},
+          "orders": [
+            {"OrderNo":"CB1","Side":"B","OrdClass":"7","Qty":2000,"OrderFunc":"I"},
+            {"OrderNo":"CS1","Side":"S","OrdClass":"8","Qty":1000,"OrderFunc":"I"}
+          ],
+          "events": [],
+          "executions": [
+            {
+              "OrderNo": "CB1",
+              "Side": "B",
+              "OrdClass": "7",
+              "MarketNo": "FCB1",
+              "DealQty": 2000,
+              "Price": "100",
+              "OrderFunc": "F"
+            },
+            {
+              "OrderNo": "CS1",
+              "Side": "S",
+              "OrdClass": "8",
+              "MarketNo": "FCS1",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            },
+            {
+              "OrderNo": "CS1",
+              "Side": "S",
+              "OrdClass": "8",
+              "MarketNo": "FCS1",
+              "DealQty": 1000,
+              "Price": "100",
+              "OrderFunc": "F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditional-unsupported",
+      "account": "paper-a",
+      "symbol": "DEMO_B",
+      "class": "credit_daytrade",
+      "order_ids": [],
+      "generic_inventory_shares": 5000,
+      "batches": [],
+      "local_trigger": {"last_price":"101","at_or_above":"100"}
+    },
+    {
+      "id": "conditional-staged",
+      "account": "paper-a",
+      "symbol": "DEMO_A",
+      "class": "cash",
+      "order_ids": [],
+      "generic_inventory_shares": 0,
+      "batches": [],
+      "local_trigger": {"last_price":"101","at_or_above":"100"}
+    }
+  ]
+}

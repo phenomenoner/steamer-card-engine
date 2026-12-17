@@ -1,0 +1,8 @@
+{
+  "schema": "steamer-workshop-card/v1",
+  "id": "volume-entry",
+  "version": 1,
+  "title": "價量進場參數",
+  "base": "volume",
+  "values": {"price": "102", "quantity": "3", "lots": "1"}
+}

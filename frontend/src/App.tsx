@@ -1,3 +1,4 @@
+import "./styles.css";
 import { startTransition, useEffect, useMemo, useState } from "react";
 
 type DateItem = {
@@ -334,6 +335,7 @@ function EvidenceList({
 }
 
 function App() {
+  const [section, setSection] = useState("overview");
   const [dates, setDates] = useState<DateItem[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [deck, setDeck] = useState<DeckView | null>(null);
@@ -386,8 +388,8 @@ function App() {
         }
         setDeck(payload);
         setTimelineLaneFilter(null);
-        setActiveCardId(payload.strategy.cards[0]?.id ?? null);
-        setActiveEventKey(payload.evidence.timeline[0]?.event_key ?? null);
+        setActiveCardId(null);
+        setActiveEventKey(null);
       })
       .catch((reason) => {
         if (!cancelled) {
@@ -592,6 +594,11 @@ function App() {
 
           {!deckLoading && deck ? (
             <>
+              <nav className="history-tabs" aria-label="歷史比較內容">
+                {[["overview", "摘要"], ["universe", "市場範圍"], ["cards", "策略卡"], ["timeline", "事件時間軸"], ["transactions", "交易與損益"]].map(([key, label]) =>
+                  <button key={key} type="button" aria-pressed={section === key} onClick={() => setSection(key)}>{label}</button>)}
+              </nav>
+              <div hidden={section !== "overview"}>
               <div className="deck-cover-grid">
                 <article className="metric-card">
                   <span className="metric-label">Dominant lane</span>
@@ -631,8 +638,9 @@ function App() {
                 </ul>
               </div>
 
+              </div>
               <div className="deck-sections">
-                <article className="subpanel deck-section">
+                <article className="subpanel deck-section" hidden={section !== "universe"}>
                   <div className="subpanel-header">
                     <h3>World / Universe</h3>
                     <span className="muted">{deck.universe.calendar ?? "?"}</span>
@@ -670,7 +678,7 @@ function App() {
                   </div>
                 </article>
 
-                <article className="subpanel deck-section">
+                <article className="subpanel deck-section" hidden={section !== "cards"}>
                   <div className="subpanel-header">
                     <h3>Strategy cards</h3>
                     <span className="muted">{deck.strategy.cards.length} cards</span>
@@ -698,7 +706,7 @@ function App() {
                   </div>
                 </article>
 
-                <article className="subpanel deck-section">
+                <article className="subpanel deck-section" hidden={section !== "timeline"}>
                   <div className="subpanel-header">
                     <div>
                       <h3>Evidence timeline</h3>
@@ -729,7 +737,7 @@ function App() {
                     </div>
                   </div>
                   <div className="timeline">
-                    {visibleTimeline.slice(0, 70).map((event) => {
+                    {visibleTimeline.map((event) => {
                       const isActive = activeEventKey === event.event_key;
                       const isRelatedToCard =
                         !!activeCard && event.lane === activeCard.lane && event.card_id === activeCard.card_id;
@@ -763,7 +771,7 @@ function App() {
                   </details>
                 </article>
 
-                <article className="subpanel deck-section">
+                <article className="subpanel deck-section" hidden={section !== "transactions"}>
                   <div className="subpanel-header">
                     <h3>Transactions / PnL</h3>
                     <span className="muted">Read-only</span>

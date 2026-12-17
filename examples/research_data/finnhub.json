@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "metadata": {
+    "dataset_id": "synthetic-close-v1",
+    "market": "SYNTHETIC",
+    "timezone": "Asia/Taipei",
+    "session": "synthetic-day",
+    "calendar": "synthetic-two-days",
+    "currency": "TWD",
+    "price_unit": "TWD/share",
+    "volume_unit": "shares",
+    "adjustment": "unadjusted synthetic",
+    "missing_policy": "null remains unknown; no forward fill",
+    "universe": [
+      "SYN"
+    ],
+    "delisting_policy": "synthetic fixed universe; no delistings",
+    "provenance": "original synthetic values made for tests",
+    "license": "CC0-1.0 synthetic fixture"
+  },
+  "adapter": "finnhub-close",
+  "data": {
+    "symbol": "SYN",
+    "s": "ok",
+    "t": [
+      1767315600,
+      1767574800
+    ],
+    "c": [
+      100,
+      101
+    ]
+  },
+  "timing": {
+    "1767315600": {
+      "occurred_at": "2026-01-02T13:30:00+08:00",
+      "available_at": "2026-01-02T14:00:00+08:00"
+    },
+    "1767574800": {
+      "occurred_at": "2026-01-05T13:30:00+08:00",
+      "available_at": "2026-01-05T14:00:00+08:00"
+    }
+  }
+}

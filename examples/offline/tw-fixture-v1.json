@@ -1,0 +1,22 @@
+{
+  "schema": "steamer-offline-target/v1",
+  "id": "tw-fixture-v1",
+  "market": "TW",
+  "session": "TW_REGULAR_BOARD_LOT",
+  "timezone_offset_minutes": 480,
+  "open": "09:00:00",
+  "close": "13:25:00",
+  "trade_dates": [
+    "2026-12-08"
+  ],
+  "lot_size": 1000,
+  "max_quote_age_ms": 2000,
+  "contracts": {
+    "DEMO_A": {
+      "tick": "0.50"
+    },
+    "DEMO_B": {
+      "tick": "0.50"
+    }
+  }
+}
